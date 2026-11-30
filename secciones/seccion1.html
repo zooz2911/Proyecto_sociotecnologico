@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sección Didáctica 1: El STU y Habilidades Blandas | Portafolio PST I</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <style>
+        /* =========================================================
+           SECCIÓN DIDÁCTICA 1 - ESTILOS
+        ========================================================= */
+        .sec-hero { padding: 3rem 0 1.5rem; }
+        .breadcrumb-back {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.9rem; font-weight: 600; color: #555;
+            text-decoration: none; margin-bottom: 1.25rem;
+            transition: color 0.2s ease;
+        }
+        .breadcrumb-back:hover { color: #FF4D1C; }
+
+        .sec-hero-grid {
+            display: grid; grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.25rem; align-items: center;
+        }
+        @media (max-width: 900px) { .sec-hero-grid { grid-template-columns: 1fr; } }
+        .sec-hero-visual {
+            position: relative; border-radius: 24px; overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 16px 36px rgba(0,0,0,0.08);
+            background: #141414; aspect-ratio: 16 / 10;
+        }
+        .sec-hero-visual img {
+            width: 100%; height: 100%; object-fit: cover;
+            display: block; transition: transform 0.4s ease;
+        }
+        .sec-hero-visual:hover img { transform: scale(1.03); }
+        
+        .phase-wrapper { margin-bottom: 4rem; }
+        .phase-banner {
+            background: #141414; color: #FFFFFF; border-radius: 24px;
+            padding: 2rem 2.25rem; margin-bottom: 1.5rem;
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: center; gap: 1.5rem;
+        }
+        .phase-banner h2 { font-size: clamp(1.45rem, 2.8vw, 2rem); color: #FFFFFF; margin: 0.35rem 0 0.4rem; }
+        .phase-banner p { color: #B0B0B0; font-size: 0.94rem; max-width: 680px; margin: 0; }
+        .week-badge {
+            background: rgba(255,77,28,0.16); color: #FF4D1C;
+            border: 1px solid rgba(255,77,28,0.35);
+            padding: 0.45rem 1rem; border-radius: 999px;
+            font-size: 0.8rem; font-weight: 700; white-space: nowrap;
+        }
+
+        .activity-box {
+            background: #FFFFFF; border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 22px; padding: 2rem; margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .activity-header {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: flex-start; gap: 1rem;
+            padding-bottom: 1.25rem; margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.07);
+        }
+        .activity-header-flex { display: flex; align-items: flex-start; gap: 1rem; }
+        .activity-thumb {
+            flex-shrink: 0; width: 64px; height: 64px;
+            border-radius: 14px; object-fit: cover;
+            border: 2px solid #FF4D1C; box-shadow: 0 4px 12px rgba(255,77,28,0.18);
+        }
+        @media (max-width: 540px) { .activity-thumb { display: none; } }
+        .activity-code {
+            display: inline-block; background: #141414; color: #FFFFFF;
+            font-size: 0.76rem; font-weight: 700; padding: 0.28rem 0.7rem;
+            border-radius: 8px; margin-bottom: 0.45rem;
+        }
+        .activity-header h3 { font-size: 1.28rem; margin: 0; color: #141414; }
+        .activity-sub { font-size: 0.92rem; color: #555; margin: 0.35rem 0 0; max-width: 780px; }
+
+        /* Imagen hero por fase */
+        .phase-hero-img {
+            width: 100%; height: 180px; object-fit: cover;
+            border-radius: 18px; margin-bottom: 1.25rem;
+            border: 1px solid rgba(0,0,0,0.08);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+        }
+
+        .inv-summary-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1rem; }
+        .inv-chip {
+            background: #F8F8F7; border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 999px; padding: 0.4rem 0.85rem;
+            font-size: 0.8rem; font-weight: 700; color: #141414;
+        }
+        .inv-chip strong { color: #FF4D1C; }
+
+        .split-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+        .info-tile {
+            background: #F8F8F7; border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 16px; padding: 1.35rem;
+        }
+        .info-tile h4 { font-size: 1rem; margin-bottom: 0.5rem; color: #141414; }
+        .info-tile p, .info-tile li { font-size: 0.9rem; color: #4A4A4A; line-height: 1.55; }
+
+        .org-chart {
+            display: flex; flex-direction: column; align-items: center;
+            gap: 1.25rem; padding: 1.25rem; background: #F8F8F7;
+            border-radius: 16px; border: 1px solid rgba(0,0,0,0.06);
+        }
+        .org-gerencia {
+            background: #141414; color: #FFFFFF; padding: 0.85rem 1.75rem;
+            border-radius: 14px; font-weight: 700; font-size: 0.95rem;
+            text-align: center; border-bottom: 3px solid #FF4D1C;
+        }
+        .org-depts { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.85rem; width: 100%; }
+        .org-dept-card {
+            background: #FFFFFF; border: 1px solid rgba(0,0,0,0.09);
+            border-radius: 12px; padding: 0.9rem; text-align: center;
+        }
+        .org-dept-card strong { display: block; font-size: 0.88rem; color: #141414; margin-bottom: 0.25rem; }
+        .org-dept-card span { font-size: 0.78rem; color: #666; }
+
+        /* =========================================================
+           GALERÍA DE EVIDENCIAS Y MODAL DE INFOGRAFÍA
+        ========================================================= */
+        .media-slot-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem; margin-top: 1.5rem;
+        }
+        .media-slot {
+            border: 1px solid rgba(0,0,0,0.08); background: #FFFFFF;
+            border-radius: 16px; overflow: hidden; display: flex;
+            flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .media-slot:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+        
+        .media-preview {
+            position: relative; width: 100%; height: 240px; 
+            background: #1B1B1B; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #FFF; text-align: center; padding: 0;
+        }
+        .media-preview img { 
+            width: 100%; height: 100%; object-fit: cover; display: block; 
+            transition: transform 0.4s ease;
+        }
+        .media-slot:hover .media-preview img { transform: scale(1.05); }
+        
+        /* Estado vacío */
+        .media-preview.empty { 
+            background: #F8F8F7; border-bottom: 2px dashed rgba(255,77,28,0.4); 
+            color: #555; padding: 1rem; 
+        }
+        .media-preview.empty span.icon { font-size: 2rem; color: #FF4D1C; margin-bottom: 0.5rem; }
+        .media-preview.empty span.text { font-size: 0.85rem; font-weight: 700; color: #141414; line-height: 1.3; }
+        .media-preview.empty small { font-size: 0.75rem; color: #777; margin-top: 0.4rem; display: block; font-weight: 400; }
+        
+        .media-caption { padding: 1.2rem; background: #FFFFFF; }
+        .media-caption strong { display: block; font-size: 0.95rem; color: #141414; margin-bottom: 0.3rem; }
+        .media-caption span { font-size: 0.85rem; color: #666; line-height: 1.4; display: block; }
+
+        /* Botón para abrir Infografía */
+        .btn-infografia {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            margin-top: 1rem; background: #FF4D1C; color: #FFF;
+            padding: 0.6rem 1.2rem; border-radius: 8px;
+            font-size: 0.85rem; font-weight: 700; text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+            border: none; cursor: pointer; width: 100%;
+        }
+        .btn-infografia:hover { background: #e63e12; transform: translateY(-2px); }
+
+        /* =========================================================
+           MODAL (LIGHTBOX) PARA LEER INFOGRAFÍAS GRANDES
+        ========================================================= */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.95); z-index: 9999;
+            align-items: flex-start; justify-content: center; 
+            overflow-y: auto;
+            padding: 2rem 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        
+        .modal-content {
+            position: relative; 
+            width: auto;
+            max-width: 95vw;
+            margin: auto;
+            background: transparent; 
+            display: flex; flex-direction: column; align-items: center;
+        }
+        
+        .modal-img-container {
+            overflow: auto;
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            background: #FFF;
+        }
+
+        .modal-content img {
+            display: block;
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            transition: transform 0.2s ease;
+            cursor: zoom-in;
+        }
+        
+        .modal-content img:hover {
+            transform: scale(1.5);
+            cursor: zoom-out;
+        }
+
+        .modal-close {
+            position: absolute; top: -20px; right: -10px;
+            background: #FF4D1C; color: #FFF; border: none; border-radius: 50%;
+            width: 44px; height: 44px; font-size: 1.2rem; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 10000;
+            transition: transform 0.2s;
+        }
+        .modal-close:hover { transform: scale(1.1); }
+
+        .modal-actions { margin-top: 15px; }
+        .btn-external {
+            background: #FFF; color: #141414; text-decoration: none;
+            padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: bold;
+            font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: background 0.2s;
+        }
+        .btn-external:hover { background: #EEE; }
+
+        /* =========================================================
+           CARRUSEL DE EVIDENCIAS
+        ========================================================= */
+        .carousel-container {
+            position: relative; width: 100%; max-width: 800px; margin: 2rem auto;
+            border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background: #141414;
+        }
+        .carousel-track {
+            display: flex; transition: transform 0.5s ease-in-out;
+            width: 100%; height: 450px;
+        }
+        .carousel-slide {
+            min-width: 100%; position: relative;
+        }
+        .carousel-slide img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+        }
+        .carousel-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(20,20,20,0.95));
+            color: #FFF; padding: 3rem 1.5rem 1.5rem; text-align: left;
+        }
+        .carousel-caption strong { display: block; font-size: 1.1rem; margin-bottom: 0.3rem; color: #FF4D1C; }
+        .carousel-caption span { font-size: 0.9rem; color: #DDD; }
+
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,77,28,0.85); color: #FFF; border: none;
+            width: 44px; height: 44px; border-radius: 50%;
+            font-size: 1.2rem; cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .carousel-btn:hover { background: #FF4D1C; transform: translateY(-50%) scale(1.1); }
+        .carousel-btn.prev { left: 15px; }
+        .carousel-btn.next { right: 15px; }
+
+        .carousel-indicators {
+            position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px; z-index: 10;
+        }
+        .carousel-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: rgba(255,255,255,0.4); cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .carousel-dot.active { background: #FF4D1C; transform: scale(1.3); }
+
+        @media (max-width: 768px) {
+            .carousel-track { height: 280px; }
+            .carousel-caption strong { font-size: 0.95rem; }
+            .carousel-caption span { font-size: 0.8rem; }
+        }
+
+        /* =========================================================
+           TABLAS
+        ========================================================= */
+        .table-responsive {
+            width: 100%; overflow-x: auto; max-height: 460px;
+            overflow-y: auto; border-radius: 14px;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .editorial-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.89rem; }
+        .editorial-table thead {
+            background: #141414; color: #FFFFFF;
+            position: sticky; top: 0; z-index: 2;
+        }
+        .editorial-table th {
+            padding: 0.9rem 1rem; font-weight: 600; font-size: 0.78rem;
+            letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap;
+        }
+        .editorial-table td {
+            padding: 0.85rem 1rem; border-bottom: 1px solid rgba(0,0,0,0.06);
+            color: #262626; vertical-align: top; line-height: 1.5;
+        }
+        .editorial-table tbody tr:last-child td { border-bottom: none; }
+        .editorial-table tbody tr:hover { background: rgba(255,77,28,0.025); }
+
+        .tag-pill { display: inline-block; padding: 0.22rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+        .tag-crit { background: #141414; color: #FF4D1C; }
+        .tag-high { background: #FBE9E7; color: #D84315; }
+        .tag-med  { background: #FFF8E1; color: #F57F17; }
+        .tag-low  { background: #E8F5E9; color: #2E7D32; }
+        .tag-team { background: rgba(255,77,28,0.12); color: #FF4D1C; }
+
+        .decalogo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+        .decalogo-card {
+            background: #F8F8F7; border: 1px solid rgba(0,0,0,0.07);
+            border-radius: 16px; padding: 1.25rem; display: flex; gap: 0.9rem;
+        }
+        .decalogo-num {
+            min-width: 32px; height: 32px; border-radius: 10px;
+            background: #FF4D1C; color: #FFFFFF; font-weight: 800;
+            font-size: 0.85rem; display: flex; align-items: center; justify-content: center;
+        }
+        .decalogo-card h4 { font-size: 0.95rem; margin: 0 0 0.35rem; color: #141414; }
+        .decalogo-card p { font-size: 0.85rem; color: #4A4A4A; margin: 0; line-height: 1.5; }
+
+        .infographic-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+        .layer-card { border-radius: 18px; padding: 1.5rem; color: #FFFFFF; }
+        .layer-1 { background: #1E293B; }
+        .layer-2 { background: #141414; border: 1px solid #FF4D1C; }
+        .layer-3 { background: #FF4D1C; }
+        .layer-card span.layer-tag {
+            display: inline-block; font-size: 0.74rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem; border-radius: 999px;
+            background: rgba(255,255,255,0.16); margin-bottom: 0.75rem;
+        }
+        .layer-card h4 { font-size: 1.1rem; margin: 0 0 0.65rem; color: #FFFFFF; }
+        .layer-card p, .layer-card li { font-size: 0.88rem; line-height: 1.55; color: rgba(255,255,255,0.92); }
+
+        .callout-note {
+            margin-top: 1.25rem; background: #F8F8F7;
+            border-left: 4px solid #FF4D1C; border-radius: 12px;
+            padding: 1.15rem 1.35rem; font-size: 0.9rem; color: #333; line-height: 1.6;
+        }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .kpi-card { background: #141414; color: #FFFFFF; border-radius: 16px; padding: 1.25rem; }
+        .kpi-top { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 0.5rem; }
+        .kpi-track { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; margin-bottom: 0.5rem; }
+        .kpi-fill { height: 100%; background: #FF4D1C; border-radius: 999px; }
+        .kpi-meta { font-size: 0.78rem; color: #A3A3A3; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER HTML (Reemplazando el include) -->
+    <header style="background: #fff; border-bottom: 1px solid #eee; padding: 1rem 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
+            <div style="font-weight: 800; font-size: 1.2rem; color: #141414;">
+                PST I <span style="color: #FF4D1C;">•</span> Invaca Investment Company
+            </div>
+            <nav style="display: flex; gap: 1.5rem;">
+                <a href="../index.html" style="text-decoration: none; color: #555; font-weight: 600;">Inicio</a>
+                <a href="../empresa.html" style="text-decoration: none; color: #555; font-weight: 600;">Empresa</a>
+                <a href="../index.html#secciones" style="text-decoration: none; color: #555; font-weight: 600;">Secciones</a>
+                <a href="../equipo.html" style="text-decoration: none; color: #555; font-weight: 600;">Equipo</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ENCABEZADO DE SECCIÓN DIDÁCTICA 1 -->
+        <section class="sec-hero container">
+            <a href="../index.html" class="breadcrumb-back">← Volver a la Portada Principal</a>
+
+            <div class="sec-hero-grid">
+                <div>
+                    <span class="eyebrow-tag">SECCIÓN DIDÁCTICA 01 • UNETI PST I</span>
+                    <h1 class="hero-title" style="font-size: clamp(2.1rem, 4vw, 3.35rem); margin-top: 0.4rem;">
+                        El STU y las <span class="text-accent">Habilidades Blandas.</span>
+                    </h1>
+                    <p class="hero-subtitle" style="max-width: 650px;">
+                        Registro estructurado por fases de diagnóstico organizacional, matrices de competencias técnicas y blandas, 
+                        acuerdos de nivel de servicio (SLA), indicadores estadísticos y evidencias en campo desarrollados por 
+                        <strong>Deyker Zarate</strong> y <strong>Oscar Zambrano</strong> en <strong>Invaca Investment Company</strong>.
+                    </p>
+                </div>
+
+                <div class="sec-hero-visual">
+                    <!-- Ruta de imagen corregida -->
+                    <img src="../assets/img/saman.jpg" alt="Entorno Tecnológico Invaca Investment Company">
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             PASO 1 — FASE 0: CONTEXTO EMPRESARIAL Y DIAGNÓSTICO TÉCNICO (SEMANA 1)
+        ========================================================================= -->
+        <section id="fase-0" class="phase-wrapper container">
+            <div class="phase-banner">
+                <div>
+                    <span class="eyebrow-tag" style="color:#FF4D1C;">SEMANA 1 • LEVANTAMIENTO INICIAL</span>
+                    <h2>Fase 0: Contexto Empresarial y Diagnóstico Técnico</h2>
+                    <p>Identidad institucional, estructura organizativa, inventario base de estaciones de trabajo, esquema de atención y cuadro analítico de niveles STU.</p>
+                </div>
+                <span class="week-badge">Contenedor 01 • Base del Caso</span>
+            </div>
+
+            <!-- 1.1 IDENTIDAD ORGANIZACIONAL Y ORGANIGRAMA -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=200&auto=format&fit=crop" alt="Edificio corporativo">
+                        <div>
+                            <span class="activity-code">1.1 • IDENTIDAD ORGANIZACIONAL</span>
+                            <h3>Invaca Investment Company — Perfil y Estructura</h3>
+                            <p class="activity-sub">Información institucional del entorno donde se ejecuta el Proyecto Socio-Tecnológico I.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-2">
+                    <div class="info-tile">
+                        <h4>Datos Institucionales</h4>
+                        <ul style="padding-left: 1.1rem; margin: 0;">
+                            <li><strong>Nombre:</strong> Invaca Investment Company.</li>
+                            <li><strong>Ubicación / Sedes:</strong> Sede Administrativa Principal en <strong>Torre El Samán</strong> (PB, Mezzanina y pisos 8, 9, 10 y 11), urbanización <strong>El Rosal</strong>, municipio Chacao, <strong>Caracas</strong>, Distrito Capital; y sedes operativas asociadas en <strong>Tolón Fashion Mall</strong>, <strong>Paseo El Hatillo</strong> y <strong>Llano Mall</strong>.</li>
+                            <li><strong>Slogan:</strong> <em>"Solidez, gestión y visión estratégica para el desarrollo corporativo."</em></li>
+                            <li><strong>Misión:</strong> Gestionar activos, inversiones y procesos administrativos con eficiencia operativa, respaldo financiero y talento humano comprometido.</li>
+                            <li><strong>Visión:</strong> Consolidarse como referencia corporativa por su excelencia administrativa, modernización tecnológica y continuidad operativa.</li>
+                            <li><strong>Valores:</strong> Ética, responsabilidad, confidencialidad, trabajo en equipo y mejora continua.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem;">Organigrama Funcional (1 Gerencia + 6 Departamentos)</h4>
+                        <div class="org-chart">
+                            <div class="org-gerencia">Gerencia General / Dirección Administrativa</div>
+                            <div class="org-depts">
+                                <div class="org-dept-card"><strong>Dpto. de Tecnología</strong><span>Soporte STU, Redes e Infraestructura</span></div>
+                                <div class="org-dept-card"><strong>Dpto. de Desarrollo y Sistemas Administrativos</strong><span>Aplicaciones y Sistemas Internos</span></div>
+                                <div class="org-dept-card"><strong>Dpto. de Administración y Finanzas</strong><span>Contabilidad, Finanzas y Control</span></div>
+                                <div class="org-dept-card"><strong>Dpto. de Mercadeo</strong><span>Promoción, Marca y Difusión</span></div>
+                                <div class="org-dept-card"><strong>Dpto. de Operaciones</strong><span>Coordinación Operativa y Logística</span></div>
+                                <div class="org-dept-card"><strong>Dpto. de Gestión Humana</strong><span>Personal, Nómina y Bienestar</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 DIAGNÓSTICO EN CAMPO -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=200&auto=format&fit=crop" alt="Hardware y equipos">
+                        <div>
+                            <span class="activity-code">1.2 • DIAGNÓSTICO EN CAMPO</span>
+                            <h3>Inventario de Equipos, Software de Tickets y Esquema de Atención</h3>
+                            <p class="activity-sub">Levantamiento físico de estaciones de trabajo (43 equipos), herramienta de gestión de fallas y flujo actual de soporte.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inv-summary-bar">
+                    <span class="inv-chip">Total Inventario: <strong>43 Equipos</strong></span>
+                    <span class="inv-chip">Laptops HP: <strong>15 Unidades</strong></span>
+                    <span class="inv-chip">PC Escritorio Lenovo / ThinkCentre: <strong>20 Unidades</strong></span>
+                    <span class="inv-chip">Impresoras: <strong>8 Unidades (3 Color / 5 B&amp;N)</strong></span>
+                </div>
+
+                <div class="table-responsive" style="margin-bottom: 1.5rem;">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Equipo / Estación</th>
+                                <th>Marca y Modelo</th>
+                                <th>Especificaciones (CPU / RAM / Disco)</th>
+                                <th>Ubicación</th>
+                                <th>Estado / Problema Detectado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>LAP-HP-01</strong></td><td>HP 250 G9</td><td>Core i3-1215U (12va Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; requiere limpieza de temporales y atajo de impresora en red.</td></tr>
+                            <tr><td><strong>LAP-HP-02</strong></td><td>HP 250 G9</td><td>Core i3-1215U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; usuario reporta desconexión ocasional de adaptador Wi-Fi.</td></tr>
+                            <tr><td><strong>LAP-HP-03</strong></td><td>HP Laptop 15-dy5xxx</td><td>Core i3-1215U (12va Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Mercadeo</td><td>Operativa; requiere actualización de suite de diseño y respaldo programado.</td></tr>
+                            <tr><td><strong>LAP-HP-04</strong></td><td>HP ProBook 440 G9</td><td>Core i3-1215U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Gestión Humana</td><td>Operativa; pendiente ajuste de ahorro de energía y registro en GLPI.</td></tr>
+                            <tr><td><strong>LAP-HP-05</strong></td><td>HP 250 G9</td><td>Core i3-1215U (12va Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Operaciones</td><td>Operativa; requiere revisión de perfil VPN para acceso remoto en sedes.</td></tr>
+                            <tr><td><strong>LAP-HP-06</strong></td><td>HP Laptop 15-ef2xxx</td><td>Core i3-1215U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Operaciones</td><td>Operativa; sin fallas reportadas, pendiente etiqueta de inventario.</td></tr>
+                            <tr><td><strong>LAP-HP-07</strong></td><td>HP Pavilion 15-eg2xxx</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Desarrollo y Sistemas Administrativos</td><td>Operativa; requiere depuración de servicios en segundo plano.</td></tr>
+                            <tr><td><strong>LAP-HP-08</strong></td><td>HP ProBook 450 G9</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Desarrollo y Sistemas Administrativos</td><td>Operativa; se recomienda configurar respaldo diario de proyectos.</td></tr>
+                            <tr><td><strong>LAP-HP-09</strong></td><td>HP ProBook 450 G9</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Tecnología</td><td>Operativa; estación de soporte móvil y diagnóstico remoto.</td></tr>
+                            <tr><td><strong>LAP-HP-10</strong></td><td>HP 250 G9</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Tecnología</td><td>Operativa; requiere actualización de clientes de acceso remoto.</td></tr>
+                            <tr><td><strong>LAP-HP-11</strong></td><td>HP ProBook 450 G9</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; se solicita verificación de permisos de carpetas compartidas.</td></tr>
+                            <tr><td><strong>LAP-HP-12</strong></td><td>HP Pavilion 15-eg2xxx</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Mercadeo</td><td>Operativa; requiere limpieza de caché de navegador y piezas gráficas.</td></tr>
+                            <tr><td><strong>LAP-HP-13</strong></td><td>HP ProBook 440 G9</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Dpto. de Gestión Humana</td><td>Operativa; pendiente actualización de paquete ofimático.</td></tr>
+                            <tr><td><strong>LAP-HP-14</strong></td><td>HP Laptop 15-dy5xxx</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Operaciones</td><td>Operativa; usuario reporta descarga rápida de batería en uso continuo.</td></tr>
+                            <tr><td><strong>LAP-HP-15</strong></td><td>HP ProBook 450 G9</td><td>Core i5-1235U (12va Gen) • 8 GB RAM DDR3 • SSD 512 GB</td><td>Gerencia General / Dirección Administrativa</td><td>Operativa; requiere validación de respaldo en nube y seguridad de sesión.</td></tr>
+                            <tr><td><strong>PC-LEN-01</strong></td><td>Lenovo ThinkCentre M71e</td><td>Intel Dual Core • 4 GB RAM • HDD 500 GB</td><td>Dpto. de Administración y Finanzas</td><td>Lentitud al abrir hojas de cálculo pesadas; requiere limpieza interna y optimización.</td></tr>
+                            <tr><td><strong>PC-LEN-02</strong></td><td>Lenovo H50-50</td><td>Intel Dual Core • 4 GB RAM • SSD 240 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa para tareas básicas; se recomienda revisión de fuente y cableado.</td></tr>
+                            <tr><td><strong>PC-LEN-03</strong></td><td>Lenovo ThinkCentre M72e</td><td>Intel Dual Core • 4 GB RAM • HDD 320 GB</td><td>Dpto. de Gestión Humana</td><td>Demora en arranque de sistema; requiere depuración de archivos temporales.</td></tr>
+                            <tr><td><strong>PC-LEN-04</strong></td><td>Lenovo ThinkCentre M72e</td><td>Intel Dual Core • 4 GB RAM • SSD 120 GB</td><td>Dpto. de Gestión Humana</td><td>Operativa; espacio de almacenamiento ajustado por archivos locales.</td></tr>
+                            <tr><td><strong>PC-LEN-05</strong></td><td>Lenovo V520 Tower</td><td>Intel Dual Core • 4 GB RAM • HDD 500 GB</td><td>Dpto. de Mercadeo</td><td>Ruido de ventilador por polvo acumulado; requiere mantenimiento físico.</td></tr>
+                            <tr><td><strong>PC-LEN-06</strong></td><td>Lenovo ThinkCentre M71e</td><td>Intel Dual Core • 4 GB RAM • SSD 240 GB</td><td>Dpto. de Operaciones</td><td>Operativa; requiere actualización de controladores de red.</td></tr>
+                            <tr><td><strong>PC-LEN-07</strong></td><td>Lenovo ThinkCentre M81</td><td>Core i3-2120 (2da Gen) • 8 GB RAM DDR3 • HDD 500 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; se sugiere revisión de sectores del disco mecánico.</td></tr>
+                            <tr><td><strong>PC-LEN-08</strong></td><td>Lenovo ThinkCentre M81</td><td>Core i3-2100 (2da Gen) • 8 GB RAM DDR3 • SSD 240 GB</td><td>Dpto. de Administración y Finanzas</td><td>Buen desempeño en ofimática; pendiente configuración de impresora.</td></tr>
+                            <tr><td><strong>PC-LEN-09</strong></td><td>Lenovo H330</td><td>Core i3-2120 (2da Gen) • 8 GB RAM DDR3 • HDD 500 GB</td><td>Dpto. de Gestión Humana</td><td>Operativa; requiere limpieza interna y actualización de sistema.</td></tr>
+                            <tr><td><strong>PC-LEN-10</strong></td><td>Lenovo ThinkCentre M72e</td><td>Core i3-3220 (3ra Gen) • 8 GB RAM DDR3 • SSD 240 GB</td><td>Dpto. de Desarrollo y Sistemas Administrativos</td><td>Operativa; utilizada para pruebas de formularios y consultas internas.</td></tr>
+                            <tr><td><strong>PC-LEN-11</strong></td><td>Lenovo ThinkCentre M72e</td><td>Core i3-3220 (3ra Gen) • 8 GB RAM DDR3 • HDD 500 GB</td><td>Dpto. de Mercadeo</td><td>Operativa; requiere verificación de punto de red RJ45.</td></tr>
+                            <tr><td><strong>PC-LEN-12</strong></td><td>Lenovo ThinkCentre M82</td><td>Core i3-3240 (3ra Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Operaciones</td><td>Operativa; sin fallas críticas, pendiente registro en inventario.</td></tr>
+                            <tr><td><strong>PC-LEN-13</strong></td><td>Lenovo ThinkCentre M91p</td><td>Core i5-2400 (2da Gen) • 8 GB RAM DDR3 • SSD 240 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; requiere actualización de sistema contable y respaldo.</td></tr>
+                            <tr><td><strong>PC-LEN-14</strong></td><td>Lenovo ThinkCentre M91p</td><td>Core i5-2400 (2da Gen) • 8 GB RAM DDR3 • HDD 500 GB</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; se recomienda limpieza térmica y depuración de disco.</td></tr>
+                            <tr><td><strong>PC-LEN-15</strong></td><td>Lenovo ThinkCentre M81</td><td>Core i5-2500 (2da Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Desarrollo y Sistemas Administrativos</td><td>Operativa; estación de apoyo para consultas y pruebas de base de datos.</td></tr>
+                            <tr><td><strong>PC-LEN-16</strong></td><td>Lenovo H430</td><td>Core i5-2400 (2da Gen) • 8 GB RAM DDR3 • HDD 500 GB</td><td>Dpto. de Gestión Humana</td><td>Operativa; requiere configuración de escáner en red local.</td></tr>
+                            <tr><td><strong>PC-LEN-17</strong></td><td>Lenovo ThinkCentre M92p</td><td>Core i5-3470 (3ra Gen) • 8 GB RAM DDR3 • SSD 240 GB</td><td>Dpto. de Tecnología</td><td>Operativa; estación de diagnóstico y mantenimiento en área de soporte.</td></tr>
+                            <tr><td><strong>PC-LEN-18</strong></td><td>Lenovo ThinkCentre M92p</td><td>Core i5-3470 (3ra Gen) • 8 GB RAM DDR3 • SSD 256 GB</td><td>Dpto. de Desarrollo y Sistemas Administrativos</td><td>Operativa; requiere actualización de herramientas de trabajo.</td></tr>
+                            <tr><td><strong>PC-LEN-19</strong></td><td>Lenovo ThinkCentre M82</td><td>Core i5-3570 (3ra Gen) • 8 GB RAM DDR3 • HDD 500 GB</td><td>Dpto. de Mercadeo</td><td>Operativa; se recomienda limpieza de ventiladores y respaldo periódico.</td></tr>
+                            <tr><td><strong>PC-LEN-20</strong></td><td>Lenovo ThinkCentre M92p</td><td>Core i5-3470 (3ra Gen) • 8 GB RAM DDR3 • SSD 240 GB</td><td>Dpto. de Operaciones</td><td>Operativa; pendiente verificación de conexión a impresora de área.</td></tr>
+                            <tr><td><strong>IMP-COL-01</strong></td><td>Epson EcoTank L3250</td><td>Impresora Multifuncional a Color (Tinta continua)</td><td>Dpto. de Mercadeo</td><td>Operativa; requiere alineación de cabezales y limpieza de boquillas.</td></tr>
+                            <tr><td><strong>IMP-COL-02</strong></td><td>HP Color LaserJet Pro M255dw</td><td>Impresora Láser a Color en Red</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; nivel bajo de tóner cian reportado por usuarios.</td></tr>
+                            <tr><td><strong>IMP-COL-03</strong></td><td>Canon PIXMA G3160</td><td>Impresora Multifuncional a Color (Tinta continua)</td><td>Dpto. de Gestión Humana</td><td>Operativa; pendiente revisión de cola de impresión compartida.</td></tr>
+                            <tr><td><strong>IMP-BN-01</strong></td><td>HP LaserJet Pro M404dn</td><td>Impresora Láser Blanco y Negro en Red</td><td>Dpto. de Administración y Finanzas</td><td>Operativa; requiere actualización de controlador en estaciones nuevas.</td></tr>
+                            <tr><td><strong>IMP-BN-02</strong></td><td>Brother HL-L2370DW</td><td>Impresora Láser Blanco y Negro en Red</td><td>Dpto. de Operaciones</td><td>Atascos ocasionales al usar papel grueso; requiere limpieza de rodillos.</td></tr>
+                            <tr><td><strong>IMP-BN-03</strong></td><td>HP LaserJet Pro MFP M428fdw</td><td>Impresora Multifuncional Láser Blanco y Negro</td><td>Dpto. de Gestión Humana</td><td>Operativa; escáner configurado por red, pendiente respaldo de libreta.</td></tr>
+                            <tr><td><strong>IMP-BN-04</strong></td><td>Brother DCP-L2540DW</td><td>Impresora Multifuncional Láser Blanco y Negro</td><td>Dpto. de Desarrollo y Sistemas Administrativos</td><td>Operativa; sin fallas detectadas, conectada por red local.</td></tr>
+                            <tr><td><strong>IMP-BN-05</strong></td><td>HP LaserJet P2055dn</td><td>Impresora Láser Blanco y Negro</td><td>Dpto. de Tecnología</td><td>Operativa; utilizada para impresión de reportes técnicos y actas.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="split-2">
+                    <div class="info-tile">
+                        <h4>Software de Atención de Fallas</h4>
+                        <p>Se propone e implementa la estandarización mediante <strong>GLPI (Gestionnaire Libre de Parc Informatique)</strong> como mesa de ayuda centralizada para registrar tickets, asociar cada incidencia al activo inventariado y medir tiempos de atención, complementado con scripts de auditoría local en PowerShell.</p>
+                    </div>
+                    <div class="info-tile">
+                        <h4>Esquema de Atención al Usuario</h4>
+                        <p><strong>1. Recepción y Registro:</strong> El usuario reporta vía ticket/extensión → <strong>2. Clasificación:</strong> Nivel 1 evalúa urgencia e impacto → <strong>3. Intervención:</strong> Atención remota o en sitio aplicando protocolo de trato empático → <strong>4. Validación y Cierre:</strong> Conformidad firmada/confirmada por el usuario.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.3 CUADRO ANALÍTICO DE NIVELES STU -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=200&auto=format&fit=crop" alt="Soporte técnico">
+                        <div>
+                            <span class="activity-code">1.3 • CUADRO ANALÍTICO STU</span>
+                            <h3>Actividades por Nivel de Soporte Técnico a Usuarios</h3>
+                            <p class="activity-sub">Detalle de tipo de soporte, forma de prestación, frecuencia recomendada y habilidades blandas necesarias por nivel.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Nivel STU</th>
+                                <th>Actividad Principal</th>
+                                <th>Tipo de Soporte</th>
+                                <th>Forma de Prestación</th>
+                                <th>Frecuencia Recomendada</th>
+                                <th>Habilidades Blandas Necesarias</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="tag-pill tag-low">Nivel 1</span></td><td>Recepción de tickets, desbloqueo de usuarios, correo y dudas de Office.</td><td>Preventivo y Reactivo Básico</td><td>Remota (telefónica / escritorio remoto) y Presencial</td><td><strong>Diaria</strong> (continua en horario laboral)</td><td>Escucha activa, empatía, paciencia y comunicación clara sin tecnicismos.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Nivel 2 Preventivo</span></td><td>Limpieza física interna, optimización de SO, cambio de pasta térmica y respaldo.</td><td>Mantenimiento Preventivo</td><td>Presencial en sitio</td><td><strong>Quincenal / Trimestral</strong> por departamento</td><td>Organización, respeto por el espacio ajeno, puntualidad y discreción.</td></tr>
+                            <tr><td><span class="tag-pill tag-high">Nivel 2 Correctivo</span></td><td>Diagnóstico de hardware, sustitución de RAM/discos y reparación de puntos de red.</td><td>Mantenimiento Correctivo</td><td>Presencial en taller o puesto de trabajo</td><td><strong>Según demanda</strong> (al ocurrir falla)</td><td>Control emocional bajo presión, tolerancia a la frustración y asertividad.</td></tr>
+                            <tr><td><span class="tag-pill tag-crit">Nivel 3</span></td><td>Administración de servidores, políticas de seguridad, switches y enlaces ISP.</td><td>Infraestructura Crítica y Escalación</td><td>Presencial / Consola administrativa / Proveedor</td><td><strong>Semanal</strong> (auditoría) y ante incidentes críticos</td><td>Trabajo en equipo, liderazgo técnico, pensamiento analítico y ética profesional.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             PASO 2 — PARTE I: HABILIDADES TÉCNICAS Y BLANDAS (SEMANAS 2 - 3)
+        ========================================================================= -->
+        <section id="fase-1" class="phase-wrapper container">
+            <div class="phase-banner">
+                <div>
+                    <span class="eyebrow-tag" style="color:#FF4D1C;">SEMANAS 2 – 3 • COMPETENCIAS INTEGRALES</span>
+                    <h2>Parte I: Habilidades Técnicas y Habilidades Blandas</h2>
+                    <p>Matrices de diagnóstico técnico y conductual (A.1 – B.2), Decálogo interpersonal de trato al usuario (B.3) e Infografía de marco teórico socioemocional (B.4).</p>
+                </div>
+                <span class="week-badge">Contenedor 02 • Parte I Completa</span>
+            </div>
+
+            <img class="phase-hero-img" src="../assets/img/banner-fase1.jpg" alt="Trabajo en equipo y habilidades blandas">
+
+            <!-- A.1 HABILIDADES TÉCNICAS PARA EL CASO -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=200&auto=format&fit=crop" alt="Tecnología y hardware">
+                        <div>
+                            <span class="activity-code">PARTE I • A.1</span>
+                            <h3>Cuadro de Habilidades Técnicas para Atender el Caso de Estudio</h3>
+                            <p class="activity-sub">Relación de 10 problemas técnicos identificados en el entorno operativo, competencia requerida y respaldo teórico.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Problema del Caso</th>
+                                <th>Habilidad Técnica Necesaria</th>
+                                <th>¿Por qué se necesita?</th>
+                                <th>Marco Teórico que la Respalda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td>Equipos administrativos obsoletos con bajo rendimiento.</td><td>Diagnóstico de arquitectura y hardware de computadoras.</td><td>Para evaluar si el equipo admite actualización (RAM/SSD) o requiere reemplazo total.</td><td>ITIL (Gestión de Incidentes y Problemas)</td></tr>
+                            <tr><td>02</td><td>Descontrol en el inventario y asignación de equipos portátiles.</td><td>Gestión de activos de TI y manejo de sistemas ITSM (GLPI).</td><td>Para registrar seriales, responsables y trazabilidad de cada estación de trabajo.</td><td>ITIL (Gestión de Activos y Configuraciones)</td></tr>
+                            <tr><td>03</td><td>Caídas intermitentes de red local en puestos de trabajo.</td><td>Cableado estructurado, ponchado RJ45 y pruebas de conectividad (ping/tracert).</td><td>Para detectar cables dañados, falsos contactos en patch panels o fallas de puerto.</td><td>ITIL (Gestión de Disponibilidad)</td></tr>
+                            <tr><td>04</td><td>Saturación y atascos en impresoras compartidas de oficina.</td><td>Configuración de servidores de impresión, colas y controladores en red.</td><td>Para restablecer el servicio de impresión sin afectar a todos los usuarios del piso.</td><td>ITIL (Gestión de Incidentes)</td></tr>
+                            <tr><td>05</td><td>Lentitud por acumulación de archivos temporales y falta de mantenimiento.</td><td>Mantenimiento preventivo lógico y optimización de sistemas Windows.</td><td>Para liberar recursos del sistema operativo y evitar el deterioro prematuro del disco.</td><td>ISO 20000 (Continuidad del Servicio)</td></tr>
+                            <tr><td>06</td><td>Pérdida accidental de documentos administrativos sin respaldo.</td><td>Implementación de copias de seguridad (backups) locales y en nube.</td><td>Para garantizar la recuperación rápida de información crítica ante fallos de disco.</td><td>COBIT (Seguridad y Continuidad Operativa)</td></tr>
+                            <tr><td>07</td><td>Bloqueo de cuentas de usuario y olvido frecuente de credenciales.</td><td>Administración básica de cuentas, permisos y Active Directory / usuarios locales.</td><td>Para restablecer accesos de forma segura sin comprometer la integridad de los datos.</td><td>ITIL (Gestión de Accesos)</td></tr>
+                            <tr><td>08</td><td>Fallas en el paquete ofimático y clientes de correo corporativo.</td><td>Instalación, reparación y configuración de suites de oficina y protocolos SMTP/IMAP.</td><td>Para asegurar que los analistas puedan redactar informes y enviar comunicaciones.</td><td>ITIL (Cumplimiento de Solicitudes)</td></tr>
+                            <tr><td>09</td><td>Sobrecalentamiento de CPU por polvo acumulado en gabinetes.</td><td>Mantenimiento preventivo físico, limpieza electrónica y cambio de pasta térmica.</td><td>Para evitar apagados repentinos por temperatura y prolongar la vida útil del hardware.</td><td>ITIL (Gestión de Problemas)</td></tr>
+                            <tr><td>10</td><td>Incidencias en estaciones remotas o fuera de la oficina principal.</td><td>Uso de herramientas de asistencia remota segura (AnyDesk, RustDesk, RDP) y VPN.</td><td>Para diagnosticar y resolver fallas a distancia sin esperar traslados físicos.</td><td>ITIL (Mesa de Servicio / Service Desk)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- A.2 HABILIDADES TÉCNICAS DEL EQUIPO -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=200&auto=format&fit=crop" alt="Equipo de trabajo">
+                        <div>
+                            <span class="activity-code">PARTE I • A.2</span>
+                            <h3>Cuadro de Habilidades Técnicas del Equipo de Trabajo</h3>
+                            <p class="activity-sub">Competencias técnicas demostradas por Deyker Zarate y Oscar Zambrano con su respectiva evidencia práctica.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre del Integrante</th>
+                                <th>Habilidad Técnica que Domina</th>
+                                <th>Evidencia Práctica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Manejo y parametrización de tickets e inventario en GLPI.</td><td>Captura de ticket de incidencia registrado y asignado en entorno GLPI.</td></tr>
+                            <tr><td>02</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Diagnóstico físico de hardware y ensamblaje de estaciones de trabajo.</td><td>Registro fotográfico de inspección interna y medición de memoria RAM/disco.</td></tr>
+                            <tr><td>03</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Automatización de auditoría e inventario mediante scripts en PowerShell.</td><td>Salida de consola con extracción de seriales, CPU y estado de red del equipo.</td></tr>
+                            <tr><td>04</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Certificación y ponchado de cableado estructurado UTP Cat5e/Cat6.</td><td>Prueba de continuidad con tester de red en puntos administrativos de Invaca.</td></tr>
+                            <tr><td>05</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Despliegue e instalación limpia de sistemas operativos Windows y paquetería Office.</td><td>Captura de estación operativa configurada con licenciamiento y software base.</td></tr>
+                            <tr><td>06</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Configuración de impresoras multifuncionales y escáneres en red local.</td><td>Hoja de prueba impresa desde estación cliente vía dirección IP estática.</td></tr>
+                            <tr><td>07</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Soporte técnico remoto y configuración de acceso seguro para usuarios externos.</td><td>Captura de sesión de asistencia remota resolviendo incidencia de configuración.</td></tr>
+                            <tr><td>08</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Mantenimiento preventivo físico y limpieza térmica de equipos de escritorio.</td><td>Evidencia fotográfica del antes y después de limpieza interna de gabinete.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="media-slot-grid">
+                    <figure class="media-slot">
+                        <div class="media-preview">
+                            <img src="../assets/img/evidencia_impresora.jpg" alt="Soporte técnico en sitio">
+                        </div>
+                        <figcaption class="media-caption">
+                            <strong>Evidencia A.2.1 — Diagnóstico y Soporte en Sitio</strong>
+                            <span>Inspección técnica y configuración de periféricos en Invaca.</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="media-slot">
+                        <div class="media-preview">
+                            <img src="../assets/img/evidencia_hardware.jpeg" alt="Diagnóstico de hardware">
+                        </div>
+                        <figcaption class="media-caption">
+                            <strong>Evidencia A.2.2 — Mantenimiento de Hardware</strong>
+                            <span>Desensamble y diagnóstico físico de laptop en Invaca.</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- B.1 HABILIDADES BLANDAS PARA CONFLICTOS -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=200&auto=format&fit=crop" alt="Comunicación interpersonal">
+                        <div>
+                            <span class="activity-code">PARTE I • B.1</span>
+                            <h3>Cuadro de Habilidades Blandas para Atender Situaciones de Conflicto</h3>
+                            <p class="activity-sub">10 escenarios interpersonales críticos del caso de estudio con la conducta observable esperada y su respaldo teórico.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Situación del Caso</th>
+                                <th>Habilidad Blanda Necesaria</th>
+                                <th>Conducta Observable Esperada</th>
+                                <th>Marco Teórico que la Respalda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td>Trabajador que trasladó un equipo sin autorización, presenta falla y reclama molesto.</td><td>Empatía y Autorregulación</td><td>Escuchar sin interrumpir, validar su preocupación y explicar con calma el protocolo de revisión.</td><td>Goleman (Inteligencia Emocional)</td></tr>
+                            <tr><td>02</td><td>Usuario administrativo frustrado porque su equipo lento retrasa un cierre contable.</td><td>Paciencia y Contención Emocional</td><td>Mantener tono de voz pausado, evitar gestos de fastidio y priorizar una solución alternativa inmediata.</td><td>Goleman (Inteligencia Emocional)</td></tr>
+                            <tr><td>03</td><td>Personal de oficina externa o sede remota que siente que sus reportes no son atendidos.</td><td>Comunicación Asertiva</td><td>Informar con transparencia los tiempos reales de respuesta y mantener seguimiento periódico hasta el cierre.</td><td>Riggio (Habilidades Sociales)</td></tr>
+                            <tr><td>04</td><td>Usuario con poco dominio informático que teme dañar el sistema o quedar en evidencia.</td><td>Sensibilidad Social y Trato Respetuoso</td><td>Evitar tecnicismos complejos, guiar paso a paso con amabilidad y reforzar su confianza al operar.</td><td>Riggio (Sensibilidad Social)</td></tr>
+                            <tr><td>05</td><td>Varios departamentos exigen atención simultánea durante una caída general de red.</td><td>Gestión del Estrés y Toma de Decisiones</td><td>Conservar la serenidad, comunicar el estado general a todos y atender por orden de criticidad.</td><td>Currículo SayIT (Resolución de Problemas)</td></tr>
+                            <tr><td>06</td><td>Usuario que insiste en que "ayer funcionaba bien" y culpa al técnico por la actualización.</td><td>Control Emocional y Objetividad</td><td>No tomar el reclamo como ataque personal; explicar con hechos claros la causa del incidente.</td><td>Goleman (Autocontrol)</td></tr>
+                            <tr><td>07</td><td>Necesidad de coordinar entre solo dos técnicos la atención de múltiples áreas administrativas.</td><td>Trabajo en Equipo y Cooperación</td><td>Distribuir cargas equitativamente, compartir hallazgos y respaldarse mutuamente en casos complejos.</td><td>Currículo SayIT (Trabajo en Equipo)</td></tr>
+                            <tr><td>08</td><td>Acceso inevitable a pantallas con información financiera o de nómina durante un soporte.</td><td>Ética Profesional y Discreción</td><td>Solicitar al usuario minimizar documentos sensibles o mantener absoluta reserva sobre lo observado.</td><td>Currículo SayIT (Habilidades Interpersonales)</td></tr>
+                            <tr><td>09</td><td>Usuario que interrumpe constantemente mientras el técnico realiza pruebas de diagnóstico.</td><td>Escucha Activa y Manejo de Límites</td><td>Agradecer su aporte, explicarle brevemente qué se está verificando y pedirle unos minutos para concluir.</td><td>Riggio (Control Social)</td></tr>
+                            <tr><td>10</td><td>Resistencia de algunos trabajadores a usar el nuevo sistema de tickets en lugar de llamadas informales.</td><td>Persuasión Positiva y Orientación al Servicio</td><td>Explicar los beneficios de registrar su caso (trazabilidad y rapidez) acompañándolo en su primer ticket.</td><td>Goleman (Habilidades Sociales)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- B.2 HABILIDADES BLANDAS DEL EQUIPO -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=200&auto=format&fit=crop" alt="Equipo colaborativo">
+                        <div>
+                            <span class="activity-code">PARTE I • B.2</span>
+                            <h3>Cuadro de Habilidades Blandas Demostradas por el Equipo</h3>
+                            <p class="activity-sub">Registro de situaciones reales y simulaciones donde Deyker Zarate y Oscar Zambrano aplicaron competencias socioemocionales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre del Integrante</th>
+                                <th>Habilidad Blanda Demostrada</th>
+                                <th>Situación Concreta donde la Demostró</th>
+                                <th>Marco Teórico que la Respalda</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Paciencia y Autocontrol</td><td>En la simulación del trabajador molesto por un equipo dañado, mantuvo la calma y escuchó todo el reclamo sin interrumpir.</td><td>Goleman (Inteligencia Emocional)</td></tr>
+                            <tr><td>02</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Empatía y Trato Cordial</td><td>Al atender a un usuario administrativo bloqueado con una entrega urgente, validó su estrés y priorizó una salida rápida.</td><td>Goleman (Empatía)</td></tr>
+                            <tr><td>03</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Comunicación Clara y Didáctica</td><td>Explicó a personal no técnico el funcionamiento del registro de incidencias sin recurrir a jerga informática compleja.</td><td>Riggio (Expresividad Social)</td></tr>
+                            <tr><td>04</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Trabajo en Equipo y Coordinación</td><td>Dividió las estaciones auditadas en Invaca junto a su compañero para completar el diagnóstico sin interrumpir las oficinas.</td><td>Currículo SayIT (Trabajo en Equipo)</td></tr>
+                            <tr><td>05</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Escucha Activa</td><td>Detectó la causa raíz de una falla intermitente de red gracias a dejar que la usuaria relatara exactamente cuándo ocurría.</td><td>Riggio (Sensibilidad Social)</td></tr>
+                            <tr><td>06</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Discreción y Confidencialidad</td><td>Resguardó la privacidad de carpetas contables al realizar un respaldo preventivo en el área administrativa.</td><td>Currículo SayIT (Habilidades Interpersonales)</td></tr>
+                            <tr><td>07</td><td><span class="tag-pill tag-team">Deyker Zarate</span></td><td>Asertividad bajo Presión</td><td>Gestionó múltiples solicitudes simultáneas explicando con cortesía los tiempos estimados de atención a cada departamento.</td><td>Goleman (Habilidades Sociales)</td></tr>
+                            <tr><td>08</td><td><span class="tag-pill tag-team">Oscar Zambrano</span></td><td>Organización y Responsabilidad</td><td>Entregó puntual el levantamiento de observaciones y dejó cada estación de trabajo limpia y ordenada tras intervenirla.</td><td>Currículo SayIT (Organización)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- B.3 DECÁLOGO DEL SOPORTE -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=200&auto=format&fit=crop" alt="Atención al usuario">
+                        <div>
+                            <span class="activity-code">PARTE I • B.3</span>
+                            <h3>Decálogo del Soporte: Conducta Interpersonal con el Usuario</h3>
+                            <p class="activity-sub">Diez principios centrados exclusivamente en el trato humano, el respeto y la comunicación empática, acompañados de su aplicación práctica.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="decalogo-grid">
+                    <div class="decalogo-card"><span class="decalogo-num">01</span><div><h4>Saludar con calidez y disposición</h4><p><strong>Ejemplo:</strong> Al ingresar a Administración en Invaca, saludar por su nombre al analista antes de preguntar por el motivo de su solicitud.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">02</span><div><h4>Escuchar sin interrumpir</h4><p><strong>Ejemplo:</strong> Cuando un trabajador llame alterado porque perdió acceso a su sesión, dejarlo expresar su malestar completo antes de responder.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">03</span><div><h4>Validar la emoción del usuario</h4><p><strong>Ejemplo:</strong> Decirle con sinceridad "Entiendo lo urgente que es este reporte para usted, vamos a atenderlo de inmediato" en lugar de minimizar su problema.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">04</span><div><h4>Hablar en un lenguaje cercano y sencillo</h4><p><strong>Ejemplo:</strong> Explicar al personal de Gestión Humana qué ocurrió con su documento usando palabras cotidianas en vez de términos técnicos confusos.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">05</span><div><h4>Nunca culpar ni juzgar al trabajador</h4><p><strong>Ejemplo:</strong> Si un usuario movió un equipo de puesto y dejó de funcionar, enfocarse en resolver la situación sin reprenderlo delante de sus compañeros.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">06</span><div><h4>Mantener la serenidad en momentos críticos</h4><p><strong>Ejemplo:</strong> Ante varios reclamos simultáneos en hora pico, conservar una postura tranquila y un tono de voz firme pero amable.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">07</span><div><h4>Respetar el espacio y privacidad laboral</h4><p><strong>Ejemplo:</strong> Pedir permiso antes de sentarse en la silla del trabajador y evitar leer documentos confidenciales que estén sobre su escritorio.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">08</span><div><h4>Cumplir con la palabra y los tiempos acordados</h4><p><strong>Ejemplo:</strong> Si se le indicó a un analista de Finanzas que se regresaría en 20 minutos con una respuesta, cumplir puntualmente o avisar con antelación.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">09</span><div><h4>Acompañar con paciencia el aprendizaje</h4><p><strong>Ejemplo:</strong> Cuando a un trabajador le cueste adaptarse al nuevo formato de solicitud de atención, guiarlo con amabilidad las veces que haga falta.</p></div></div>
+                    <div class="decalogo-card"><span class="decalogo-num">10</span><div><h4>Despedirse verificando su tranquilidad</h4><p><strong>Ejemplo:</strong> Antes de retirarse del puesto de trabajo, preguntar "¿Se siente cómodo con el resultado o necesita apoyo con algo más?".</p></div></div>
+                </div>
+            </div>
+
+            <!-- B.4 INFOGRAFÍA MARCO TEÓRICO HABILIDADES BLANDAS -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=200&auto=format&fit=crop" alt="Marco teórico">
+                        <div>
+                            <span class="activity-code">PARTE I • B.4</span>
+                            <h3>Infografía del Marco Teórico: Habilidades Blandas en TI</h3>
+                            <p class="activity-sub">Estructura de tres capas integrando a Daniel Goleman, Ronald Riggio y el Currículo SayIT aplicados al caso.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="infographic-layers">
+                    <div class="layer-card layer-1">
+                        <span class="layer-tag">Capa 1 • Fundamento Teórico</span>
+                        <h4>Enfoques Socioemocionales</h4>
+                        <ul style="padding-left: 1.1rem; margin: 0;">
+                            <li><strong>Daniel Goleman (Inteligencia Emocional):</strong> Capacidad de reconocer, comprender y regular las emociones propias y ajenas (empatía, autocontrol y automotivación).</li>
+                            <li><strong>Ronald Riggio (Habilidades Sociales):</strong> Dominio de la expresividad, sensibilidad y control social para saber qué decir, cómo decirlo y cuándo escuchar.</li>
+                            <li><strong>Currículo SayIT (Soft Skills para TI):</strong> Marco europeo enfocado en 5 pilares para técnicos: Comunicación, Resolución de Problemas, Trabajo en Equipo, Organización e Interpersonales.</li>
+                        </ul>
+                    </div>
+                    <div class="layer-card layer-2">
+                        <span class="layer-tag">Capa 2 • Aplicación al Caso</span>
+                        <h4>Práctica en Invaca Investment</h4>
+                        <ul style="padding-left: 1.1rem; margin: 0;">
+                            <li><strong>Goleman en acción:</strong> El técnico regula su propia frustración y responde con empatía cuando un trabajador traslada un equipo y reclama por su falla.</li>
+                            <li><strong>Riggio en acción:</strong> Control del tono de voz y claridad expresiva al atender solicitudes urgentes de departamentos administrativos sin escalar tensiones.</li>
+                            <li><strong>SayIT en acción:</strong> Organización y trabajo en equipo entre dos técnicos para cubrir todas las estaciones administrativas sin descuidar la atención humana.</li>
+                        </ul>
+                    </div>
+                    <div class="layer-card layer-3">
+                        <span class="layer-tag">Capa 3 • Autoevaluación del Equipo</span>
+                        <h4>Compromiso de Mejora</h4>
+                        <p><em>"Conectando la teoría de Goleman y SayIT con nuestra práctica diaria, reconocemos que debemos seguir reforzando la <strong>paciencia activa y la comunicación asertiva bajo presión</strong>, asegurando que la urgencia técnica nunca desplace la cordialidad hacia el usuario."</em></p>
+                    </div>
+                </div>
+
+                <div class="media-slot-grid">
+                    <figure class="media-slot">
+                        <div class="media-preview">
+                            <!-- Ruta de imagen de infografía -->
+                            <img src="../assets/img/infografia.png" alt="Infografía Habilidades Blandas">
+                        </div>
+                        <figcaption class="media-caption">
+                            <strong>Infografía B.4 — Habilidades Blandas en el Soporte Técnico</strong>
+                            <span>Recurso gráfico elaborado por el equipo con las 3 capas teóricas y prácticas.</span>
+                            <button class="btn-infografia" onclick="abrirModal('../assets/img/infografia.png')">🔍 Ver Infografía Completa</button>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             PASO 3 — PARTE II: CLASIFICACIÓN, SLA Y ESTADÍSTICAS (SEMANAS 4 - 5)
+        ========================================================================= -->
+        <section id="fase-2" class="phase-wrapper container">
+            <div class="phase-banner">
+                <div>
+                    <span class="eyebrow-tag" style="color:#FF4D1C;">SEMANAS 4 – 5 • GESTIÓN OPERATIVA DE TI</span>
+                    <h2>Parte II: Clasificación, Acuerdos SLA y Estadísticas</h2>
+                    <p>Análisis de problemas actuales y futuros (1.1–1.3), matrices SLA por categoría (2.1–2.3), indicadores de continuidad (3.1–3.3) y marco teórico técnico (4.1).</p>
+                </div>
+                <span class="week-badge">Contenedor 03 • Parte II Completa</span>
+            </div>
+
+            <img class="phase-hero-img" src="../assets/img/banner-fase2.jpg" alt="Gestión de TI y estadísticas">
+
+            <!-- 1.1 - 1.3 CLASIFICACIÓN PROBLEMAS ACTUALES Y FUTUROS -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=200&auto=format&fit=crop" alt="Análisis de problemas">
+                        <div>
+                            <span class="activity-code">PARTE II • 1.1 – 1.3</span>
+                            <h3>Clasificación del Soporte: Problemas Actuales y 10 Escenarios Futuros</h3>
+                            <p class="activity-sub">Distinción técnica entre incidente y problema (causa raíz), naturaleza y consecuencia operativa ante la incorporación de nuevos equipos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Escenario</th>
+                                <th>Descripción del Caso</th>
+                                <th>¿Incidente o Problema? (ITIL)</th>
+                                <th>Naturaleza</th>
+                                <th>Consecuencia para la Organización</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><span class="tag-pill tag-crit">Actual 01</span></td><td>Equipos administrativos obsoletos con fallas recurrentes.</td><td><strong>Problema</strong> (causa raíz: antigüedad y falta de renovación).</td><td>Técnico</td><td>Retrasos en procesos administrativos, contables y de contratación de servicios.</td></tr>
+                            <tr><td><span class="tag-pill tag-crit">Actual 02</span></td><td>Ausencia de registro centralizado de fallas y activos tras contingencias.</td><td><strong>Problema</strong> (causa raíz: falta de flujo documental).</td><td>Proceso</td><td>Pérdida de trazabilidad de equipos asignados y duplicidad de esfuerzos en soporte.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 01</span></td><td>Incompatibilidad de software administrativo legado con el nuevo sistema operativo (Windows 11).</td><td><strong>Problema</strong> (causa raíz: brecha de versiones de software).</td><td>Técnico</td><td>Interrupción temporal en la ejecución de aplicaciones internas tras el despliegue.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 02</span></td><td>Saturación de puertos en switches antiguos al conectar estaciones nuevas.</td><td><strong>Incidente / Problema</strong> (capacidad limitada de red).</td><td>Técnico</td><td>Estaciones recién instaladas sin acceso a intranet ni carpetas compartidas.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 03</span></td><td>Pérdida de archivos locales durante la migración de datos de PC viejas a nuevas.</td><td><strong>Incidente</strong> (fallo en ejecución de respaldo).</td><td>Proceso</td><td>Extravío de documentos administrativos históricos si no se valida el backup previo.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 04</span></td><td>Curva de aprendizaje y resistencia de los usuarios ante la nueva interfaz del sistema.</td><td><strong>Problema</strong> (falta de capacitación previa).</td><td>Comunicación</td><td>Aumento brusco de llamadas al soporte por dudas operativas básicas.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 05</span></td><td>Desconfiguración de impresoras en red y escáneres en los equipos recién recibidos.</td><td><strong>Incidente</strong> (ausencia de drivers/rutas IP).</td><td>Técnico</td><td>Imposibilidad de imprimir contratos o digitalizar soportes físicos.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 06</span></td><td>Sobrecarga eléctrica en regletas de oficina al sumar monitores y CPU nuevos.</td><td><strong>Problema</strong> (infraestructura eléctrica no auditada).</td><td>Técnico</td><td>Apagados imprevistos y riesgo de daño en fuentes de poder nuevas.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 07</span></td><td>Conflictos de direcciones IP estáticas asignadas manualmente frente al servidor DHCP.</td><td><strong>Incidente</strong> (colisión de direccionamiento IP).</td><td>Técnico</td><td>Desconexión intermitente de internet en estaciones recién incorporadas.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 08</span></td><td>Demora en el etiquetado y alta de los nuevos activos dentro del inventario GLPI.</td><td><strong>Problema</strong> (omisión en protocolo de recepción).</td><td>Proceso</td><td>Equipos operando sin serial registrado ni responsable asignado en el sistema.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 09</span></td><td>Fallas de fábrica en componentes (RAM/SSD) cubiertos por garantía del convenio.</td><td><strong>Incidente</strong> (defecto de hardware inicial).</td><td>Técnico</td><td>Estación fuera de servicio mientras se tramita el reemplazo con el proveedor.</td></tr>
+                            <tr><td><span class="tag-pill tag-med">Futuro 10</span></td><td>Malentendidos sobre el orden de entrega de los equipos nuevos entre departamentos.</td><td><strong>Problema</strong> (falta de cronograma comunicado).</td><td>Comunicación</td><td>Inconformidad entre áreas administrativas por percepción de favoritismo.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2.1 - 2.3 ACUERDOS SLA -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=200&auto=format&fit=crop" alt="Acuerdos SLA">
+                        <div>
+                            <span class="activity-code">PARTE II • 2.1 – 2.3</span>
+                            <h3>Acuerdos de Nivel de Servicio (SLA) por Categoría de Atención</h3>
+                            <p class="activity-sub">Matriz de tiempos de respuesta y resolución para Hardware, Software, Redes/Conectividad y Soporte Remoto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Problema Tipo</th>
+                                <th>Prioridad</th>
+                                <th>Impacto (Usuarios)</th>
+                                <th>Urgencia</th>
+                                <th>T. Respuesta</th>
+                                <th>T. Resolución</th>
+                                <th>Escalado si no se cumple</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Hardware</strong></td><td>Falla crítica en servidor o estación principal de tesorería sin respaldo.</td><td><span class="tag-pill tag-crit">Crítico</span></td><td>Toda la sede / Área clave</td><td>Alta</td><td>≤ 15 min</td><td>2 horas</td><td>Coordinador de Infraestructura TI / Gerencia</td></tr>
+                            <tr><td><strong>Hardware</strong></td><td>PC administrativa no enciende o falla disco duro/fuente.</td><td><span class="tag-pill tag-high">Alto</span></td><td>1 a 2 usuarios</td><td>Alta</td><td>≤ 30 min</td><td>4 horas</td><td>Supervisor de Soporte Técnico (Nivel 2)</td></tr>
+                            <tr><td><strong>Hardware</strong></td><td>Falla en impresora compartida de piso o periférico secundario.</td><td><span class="tag-pill tag-med">Medio</span></td><td>1 departamento (5–8 usuarios)</td><td>Intermedia</td><td>≤ 1 hora</td><td>8 horas</td><td>Especialista de Soporte en Sitio</td></tr>
+                            <tr><td><strong>Hardware</strong></td><td>Limpieza preventiva programada o cambio de teclado/mouse operativo.</td><td><span class="tag-pill tag-low">Bajo</span></td><td>1 usuario</td><td>Baja</td><td>≤ 4 horas</td><td>48 horas</td><td>Responsable de Inventario y Mantenimiento</td></tr>
+                            <tr><td><strong>Software</strong></td><td>Caída total del sistema administrativo/contable en cierre mensual.</td><td><span class="tag-pill tag-crit">Crítico</span></td><td>10+ usuarios</td><td>Alta</td><td>≤ 15 min</td><td>2 horas</td><td>Administrador de Sistemas / Proveedor ERP</td></tr>
+                            <tr><td><strong>Software</strong></td><td>Sistema operativo corrupto o bloqueo de cliente de correo corporativo.</td><td><span class="tag-pill tag-high">Alto</span></td><td>1 usuario clave</td><td>Alta</td><td>≤ 30 min</td><td>4 horas</td><td>Analista de Soporte Nivel 2</td></tr>
+                            <tr><td><strong>Software</strong></td><td>Error en complementos de Excel/Word o actualización de navegador.</td><td><span class="tag-pill tag-med">Medio</span></td><td>1 a 3 usuarios</td><td>Intermedia</td><td>≤ 1 hora</td><td>6 horas</td><td>Mesa de Ayuda Nivel 1</td></tr>
+                            <tr><td><strong>Software</strong></td><td>Instalación de herramienta ofimática adicional autorizada.</td><td><span class="tag-pill tag-low">Bajo</span></td><td>1 usuario</td><td>Baja</td><td>≤ 4 horas</td><td>24 horas</td><td>Coordinador de TI</td></tr>
+                            <tr><td><strong>Redes</strong></td><td>Caída general de enlace de internet o fallo en switch troncal.</td><td><span class="tag-pill tag-crit">Crítico</span></td><td>Toda la empresa (25+ usuarios)</td><td>Alta</td><td>≤ 10 min</td><td>1 a 2 horas</td><td>Ingeniero de Redes / Proveedor ISP</td></tr>
+                            <tr><td><strong>Redes</strong></td><td>Punto de red RJ45 muerto en estación de atención o finanzas.</td><td><span class="tag-pill tag-high">Alto</span></td><td>1 usuario</td><td>Alta</td><td>≤ 30 min</td><td>3 horas</td><td>Técnico de Infraestructura y Cableado</td></tr>
+                            <tr><td><strong>Redes</strong></td><td>Lentitud intermitente en acceso a carpetas compartidas locales.</td><td><span class="tag-pill tag-med">Medio</span></td><td>1 departamento</td><td>Intermedia</td><td>≤ 1 hora</td><td>6 horas</td><td>Administrador de Red Local</td></tr>
+                            <tr><td><strong>Redes</strong></td><td>Solicitud de habilitación de punto de red adicional para nuevo puesto.</td><td><span class="tag-pill tag-low">Bajo</span></td><td>1 usuario</td><td>Baja</td><td>≤ 4 horas</td><td>48 horas</td><td>Coordinador de Infraestructura</td></tr>
+                            <tr><td><strong>Soporte Remoto</strong></td><td>Pérdida total de conexión VPN en gerencia o personal externo crítico.</td><td><span class="tag-pill tag-crit">Crítico</span></td><td>Dirección / Operaciones</td><td>Alta</td><td>≤ 15 min</td><td>1 hora</td><td>Administrador de Seguridad y Redes</td></tr>
+                            <tr><td><strong>Soporte Remoto</strong></td><td>Bloqueo de credenciales de acceso remoto en jornada activa.</td><td><span class="tag-pill tag-high">Alto</span></td><td>1 usuario remoto</td><td>Alta</td><td>≤ 20 min</td><td>2 horas</td><td>Supervisor de Mesa de Ayuda</td></tr>
+                            <tr><td><strong>Soporte Remoto</strong></td><td>Desconfiguración de firma de correo o impresora virtual remota.</td><td><span class="tag-pill tag-med">Medio</span></td><td>1 usuario</td><td>Intermedia</td><td>≤ 1 hora</td><td>4 horas</td><td>Técnico de Soporte Nivel 1</td></tr>
+                            <tr><td><strong>Soporte Remoto</strong></td><td>Orientación remota sobre uso de herramientas colaborativas.</td><td><span class="tag-pill tag-low">Bajo</span></td><td>1 usuario</td><td>Baja</td><td>≤ 3 horas</td><td>24 horas</td><td>Mesa de Ayuda Nivel 1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout-note">
+                    <strong>2.2 Justificación Técnica de los Tiempos (ITIL e ISO 20000):</strong> 
+                    La asignación de tiempos responde directamente a la matriz de <em>impacto y urgencia</em> propuesta por <strong>ITIL (Gestión de Incidentes)</strong>, 
+                    priorizando aquellas fallas que paralizan procesos críticos o afectan a múltiples usuarios simultáneamente (10 a 15 minutos de respuesta), 
+                    mientras que los requerimientos planificados reciben ventanas de 24 a 48 horas para no saturar al personal técnico. Asimismo, siguiendo 
+                    <strong>ISO 20000</strong>, documentar formalmente estos umbrales establece un compromiso medible y transparente entre el área de TI y los departamentos administrativos.
+                    <br><br>
+                    <strong>2.3 Protocolo ante Incumplimiento del SLA (COBIT):</strong> 
+                    Si un ticket alcanza el 80% de su tiempo límite sin resolución, el sistema genera una alerta preventiva y se ejecuta el <strong>escalado automático</strong> 
+                    al nivel superior indicado en la tabla. Todo incumplimiento queda registrado en la bitácora de GLPI con su causa raíz para ser revisado en reunión semanal 
+                    con la jefatura de TI, aplicando controles de mitigación de riesgos según <strong>COBIT</strong>.
+                </div>
+            </div>
+
+            <!-- 3.1 - 3.3 ESTADÍSTICAS DE CONTINUIDAD -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=200&auto=format&fit=crop" alt="Estadísticas y gráficas">
+                        <div>
+                            <span class="activity-code">PARTE II • 3.1 – 3.3</span>
+                            <h3>Estadísticas de los Servicios: 10 Medidas de Continuidad Operativa</h3>
+                            <p class="activity-sub">Indicadores medibles, metas, método de recolección de datos y comparativa visual de situación actual vs. objetivo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Medida de Continuidad</th>
+                                <th>Problema del Caso que Atiende</th>
+                                <th>Indicador Estadístico</th>
+                                <th>Meta</th>
+                                <th>Fuente y Recolección (Quién, Cuándo, Herramienta)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>01</td><td>Censo y etiquetado integral de activos TI.</td><td>Equipos sin control ni trazabilidad tras contingencias.</td><td>% de equipos inventariados</td><td>100% en 3 meses</td><td><strong>GLPI:</strong> Los técnicos de soporte registran cada equipo durante la auditoría semanal usando el módulo de inventario de GLPI.</td></tr>
+                            <tr><td>02</td><td>Cronograma de mantenimiento preventivo físico.</td><td>Sobrecalentamiento y deterioro prematuro de PC.</td><td>% de estaciones con mantenimiento al día</td><td>95% trimestral</td><td><strong>GLPI:</strong> El equipo técnico ejecuta jornadas quincenales por departamento y cierra la orden preventiva en GLPI al finalizar.</td></tr>
+                            <tr><td>03</td><td>Registro obligatorio de incidencias en mesa de ayuda.</td><td>Atenciones informales sin historial ni seguimiento.</td><td>% de solicitudes canalizadas por ticket</td><td>90% en 2 meses</td><td><strong>GLPI:</strong> El técnico de Nivel 1 verifica diariamente que toda llamada o visita tenga su número de ticket asociado en la plataforma.</td></tr>
+                            <tr><td>04</td><td>Control de cumplimiento de tiempos SLA.</td><td>Demoras en resolución de fallas administrativas urgentes.</td><td>% de tickets resueltos dentro del SLA</td><td>≥ 85% mensual</td><td><strong>GLPI:</strong> El coordinador de TI exporta el reporte automático mensual de tiempos de cierre desde el panel estadístico de GLPI.</td></tr>
+                            <tr><td>05</td><td>Plan de respaldo automático de carpetas críticas.</td><td>Riesgo de pérdida de documentos financieros y contables.</td><td>% de estaciones críticas con backup activo</td><td>100% en 1 mes</td><td><strong>Bitácora Backup / NAS:</strong> El analista de infraestructura revisa cada viernes el log de sincronización en el servidor de respaldos.</td></tr>
+                            <tr><td>06</td><td>Certificación y saneamiento de puntos de red.</td><td>Caídas intermitentes de conectividad en puestos de trabajo.</td><td>% de nodos de red certificados sin pérdida</td><td>100% en 2 meses</td><td><strong>Tester / GLPI:</strong> El técnico de redes evalúa cada puerto durante el mantenimiento y documenta el resultado en la ficha del activo.</td></tr>
+                            <tr><td>07</td><td>Acta digital de préstamo y movilidad de laptops.</td><td>Trabajadores que trasladan equipos sin autorización.</td><td>% de equipos portátiles con acta firmada</td><td>100% inmediato</td><td><strong>GLPI / Formato Digital:</strong> El técnico asignado emite el comprobante de custodia en GLPI cada vez que se entrega un portátil fuera de sede.</td></tr>
+                            <tr><td>08</td><td>Encuesta breve de satisfacción post-atención.</td><td>Fricción en la comunicación entre soporte y usuarios.</td><td>Índice de satisfacción del usuario (1 a 5)</td><td>≥ 4.5 / 5.0</td><td><strong>GLPI Encuestas:</strong> Al cerrarse cada ticket, el usuario califica en un clic el trato recibido, consolidándose el promedio cada mes.</td></tr>
+                            <tr><td>09</td><td>Evaluación de actualización RAM/SSD en equipos lentos.</td><td>Equipos obsoletos que retrasan tareas de oficina.</td><td>% de equipos críticos repotenciados</td><td>80% en 4 meses</td><td><strong>Inventario GLPI:</strong> El equipo técnico identifica mensualmente los equipos con ≤4 GB de RAM y registra el cambio de componentes en su historial.</td></tr>
+                            <tr><td>10</td><td>Micro-guías rápidas de uso para usuarios administrativos.</td><td>Tickets repetitivos por dudas básicas de configuración.</td><td>% de reducción de incidentes recurrentes N1</td><td>-30% en 3 meses</td><td><strong>Base de Conocimiento GLPI:</strong> Los técnicos publican guías mensuales y comparan la recurrencia de categorías en los reportes trimestrales.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card"><div class="kpi-top"><span>Equipos Inventariados en GLPI</span><strong>25% → 100%</strong></div><div class="kpi-track"><div class="kpi-fill" style="width: 25%;"></div></div><span class="kpi-meta">Situación inicial diagnosticada vs. Meta a 3 meses</span></div>
+                    <div class="kpi-card"><div class="kpi-top"><span>Tickets Registrados Formalmente</span><strong>15% → 90%</strong></div><div class="kpi-track"><div class="kpi-fill" style="width: 15%;"></div></div><span class="kpi-meta">Transición de llamadas informales a mesa de ayuda</span></div>
+                    <div class="kpi-card"><div class="kpi-top"><span>Cumplimiento de Tiempos SLA</span><strong>40% → 85%</strong></div><div class="kpi-track"><div class="kpi-fill" style="width: 40%;"></div></div><span class="kpi-meta">Mejora proyectada tras priorización por impacto</span></div>
+                    <div class="kpi-card"><div class="kpi-top"><span>Estaciones con Respaldo Activo</span><strong>30% → 100%</strong></div><div class="kpi-track"><div class="kpi-fill" style="width: 30%;"></div></div><span class="kpi-meta">Protección de información contable y administrativa</span></div>
+                </div>
+            </div>
+
+            <!-- 4.1 INFOGRAFÍA MARCO TEÓRICO SOPORTE TÉCNICO -->
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=200&auto=format&fit=crop" alt="Marcos de TI">
+                        <div>
+                            <span class="activity-code">PARTE II • 4.1</span>
+                            <h3>Infografía del Marco Teórico al Soporte Técnico</h3>
+                            <p class="activity-sub">Estructura de tres capas integrando ITIL, COBIT e ISO 20000 en la gestión de soporte de la organización.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="infographic-layers">
+                    <div class="layer-card layer-1">
+                        <span class="layer-tag">Capa 1 • Definición y Fundamentos</span>
+                        <h4>Marcos de Gestión de TI</h4>
+                        <ul style="padding-left: 1.1rem; margin: 0;">
+                            <li><strong>ITIL:</strong> Conjunto de buenas prácticas para gestionar servicios de TI, enfocado en resolver incidentes rápido y encontrar la causa raíz de los problemas.</li>
+                            <li><strong>COBIT:</strong> Marco de gobierno y control de TI que asegura que la tecnología respalde los objetivos de la empresa minimizando riesgos operativos.</li>
+                            <li><strong>ISO 20000:</strong> Norma internacional que establece los requisitos para planificar, documentar y mejorar continuamente la calidad del soporte técnico.</li>
+                        </ul>
+                    </div>
+                    <div class="layer-card layer-2">
+                        <span class="layer-tag">Capa 2 • Aplicación al Caso</span>
+                        <h4>Implementación en Invaca</h4>
+                        <ul style="padding-left: 1.1rem; margin: 0;">
+                            <li><strong>ITIL en el caso:</strong> Clasificar la lentitud de equipos obsoletos como un <em>Problema</em> raíz y atender fallas puntuales de red como <em>Incidentes</em> priorizados.</li>
+                            <li><strong>COBIT en el caso:</strong> Establecer actas de entrega para laptops y escalamiento automático cuando un SLA está por vencerse para controlar riesgos.</li>
+                            <li><strong>ISO 20000 en el caso:</strong> Formalizar por escrito los acuerdos de nivel de servicio (SLA) y medir mensualmente los indicadores de continuidad en GLPI.</li>
+                        </ul>
+                    </div>
+                    <div class="layer-card layer-3">
+                        <span class="layer-tag">Capa 3 • Relación entre los Tres</span>
+                        <h4>Sinergia Operativa</h4>
+                        <p><em>"Mientras <strong>ITIL</strong> nos indica cómo operar el soporte día a día, <strong>ISO 20000</strong> nos exige documentar y certificar la calidad de esos acuerdos, y <strong>COBIT</strong> garantiza el control y la alineación estratégica para que la tecnología nunca detenga a la organización."</em></p>
+                    </div>
+                </div>
+
+                <div class="media-slot-grid">
+                    <figure class="media-slot">
+                        <div class="media-preview">
+                            <img src="../assets/img/infografia2.png" alt="Infografía ITIL, COBIT e ISO 20000">
+                        </div>
+                        <figcaption class="media-caption">
+                            <strong>Infografía 4.1 — ITIL, COBIT e ISO 20000 en el Soporte Técnico</strong>
+                            <span>Recurso gráfico elaborado por el equipo con las 3 capas solicitadas.</span>
+                            <button class="btn-infografia" onclick="abrirModal('../assets/img/infografia2.png')">🔍 Ver Infografía Completa</button>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             PASO 4 — FASE III: EVIDENCIAS DEL FORO-CHAT Y REPOSITORIO DRIVE
+        ========================================================================= -->
+        <section id="fase-3" class="phase-wrapper container">
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?q=80&w=200&auto=format&fit=crop" alt="Foro chat y multimedia">
+                        <div>
+                            <h3>Ficha de Microexposición y Evidencias del Equipo</h3>
+                            <p class="activity-sub">Tema: <em>"Relación de las Soft skills y Soporte técnico"</em> • Autores: Deyker Zarate (V-31.340.983) y Oscar Zambrano (V-31.269.474).</p>
+                        </div>
+
+                <!-- CARRUSEL DE EVIDENCIAS -->
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carousel-track">
+                        
+                        <!-- FOTO 1 -->
+                        <div class="carousel-slide">
+                            <img src="../assets/img/evidencia_impresora.jpg" alt="Soporte técnico en sitio">
+                            <div class="carousel-caption">
+                                <strong>Diagnóstico y Soporte en Sitio</strong>
+                                <span>Configuración de periféricos en Invaca.</span>
+                            </div>
+                        </div>
+
+                        <!-- FOTO 2 -->
+                        <div class="carousel-slide">
+                            <img src="../assets/img/evidencia_hardware.jpeg" alt="Mantenimiento de hardware">
+                            <div class="carousel-caption">
+                                <strong>Mantenimiento de Hardware</strong>
+                                <span>Desensamble y diagnóstico físico de laptop.</span>
+                            </div>
+                        </div>
+
+                        <!-- FOTO 3 -->
+                        <div class="carousel-slide">
+                            <img src="../assets/img/rac.jpeg" alt="Rack de comunicaciones">
+                            <div class="carousel-caption">
+                                <strong>Gestión de Redes</strong>
+                                <span>Organización de patch panel y switches.</span>
+                            </div>
+                        </div>
+
+                        <!-- FOTO 4 -->
+                        <div class="carousel-slide">
+                            <img src="../assets/img/herramientas.jpeg" alt="Kit de herramientas">
+                            <div class="carousel-caption">
+                                <strong>Kit de Cableado Estructurado</strong>
+                                <span>Herramientas de ponchado y certificación de red.</span>
+                            </div>
+                        </div>
+
+                        <!-- FOTO 5 -->
+                        <div class="carousel-slide">
+                            <img src="../assets/img/levantamiento.jpeg" alt="Trabajo en campo">
+                            <div class="carousel-caption">
+                                <strong>Trabajo en Campo</strong>
+                                <span>Levantamiento técnico en las oficinas de Invaca.</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Controles del Carrusel -->
+                    <button class="carousel-btn prev" onclick="moverCarrusel(-1)">❮</button>
+                    <button class="carousel-btn next" onclick="moverCarrusel(1)">❯</button>
+                    
+                    <!-- Indicadores (puntitos) -->
+                    <div class="carousel-indicators" id="carousel-indicators"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL PARA VER INFOGRAFÍA -->
+    <div id="modal-lightbox" class="modal-overlay" onclick="cerrarModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="cerrarModal(event)">✕</button>
+            
+            <!-- Contenedor con scroll y zoom -->
+            <div class="modal-img-container">
+                <img id="modal-img" src="" alt="Infografía">
+            </div>
+
+            <!-- Botón de escape para abrir en pestaña nueva -->
+            <div class="modal-actions">
+                <a id="modal-link-external" href="#" target="_blank" class="btn-external">
+                    🔍 Abrir en pestaña nueva para máximo zoom
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- LÓGICA DEL MODAL DE INFOGRAFÍA ---
+        function abrirModal(src) {
+            document.getElementById('modal-img').src = src;
+            document.getElementById('modal-link-external').href = src; // Asigna el link
+            document.getElementById('modal-lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function cerrarModal(event) {
+            if (event) {
+                if (event.target.classList.contains('modal-overlay') || event.target.closest('.modal-close')) {
+                    document.getElementById('modal-lightbox').classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        }
+
+        // --- LÓGICA DEL CARRUSEL DE EVIDENCIAS ---
+        let currentSlide = 0;
+        const track = document.getElementById('carousel-track');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const indicatorsContainer = document.getElementById('carousel-indicators');
+
+        // Crear los puntitos indicadores dinámicamente
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('carousel-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.onclick = () => irASlide(i);
+            indicatorsContainer.appendChild(dot);
+        });
+
+        function irASlide(index) {
+            currentSlide = index;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            actualizarIndicadores();
+        }
+
+        function moverCarrusel(direction) {
+            currentSlide += direction;
+            if (currentSlide < 0) currentSlide = slides.length - 1;
+            if (currentSlide >= slides.length) currentSlide = 0;
+            irASlide(currentSlide);
+        }
+
+        function actualizarIndicadores() {
+            const dots = document.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Avanzar automáticamente cada 5 segundos
+        setInterval(() => {
+            moverCarrusel(1);
+        }, 5000);
+    </script>
+
+    <!-- FOOTER HTML (Reemplazando el include) -->
+    <footer style="background: #141414; color: #fff; padding: 3rem 0; text-align: center; margin-top: 4rem;">
+        <div class="container">
+            <p style="font-size: 1rem; margin-bottom: 1rem;">Portafolio PST I - Invaca Investment Company</p>
+            <p style="font-size: 0.85rem; color: #999;">&copy; 2024 Deyker Zarate & Oscar Zambrano. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>
