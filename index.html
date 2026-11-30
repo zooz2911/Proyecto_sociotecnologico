@@ -8,20 +8,132 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
+    <style>
+        /* Ajustes 100% Responsive para dispositivos móviles y tablets */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            gap: 1rem;
+        }
+
+        .brand-logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #141414;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 992px) {
+            .hero-section,
+            .about-grid,
+            .hub-grid,
+            .team-grid,
+            .process-grid {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 2rem !important;
+            }
+
+            .cta-banner {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                text-align: left !important;
+                gap: 1.5rem !important;
+                padding: 2rem !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding-left: 1.25rem !important;
+                padding-right: 1.25rem !important;
+            }
+
+            .header-inner {
+                padding: 0 1.25rem;
+            }
+
+            .brand-logo {
+                font-size: 1rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2.2rem, 10vw, 3rem) !important;
+                line-height: 1.08 !important;
+            }
+
+            .section-title {
+                font-size: clamp(1.65rem, 7vw, 2.2rem) !important;
+                line-height: 1.15 !important;
+            }
+
+            .hero-actions {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100%;
+                gap: 0.75rem !important;
+            }
+
+            .hero-actions .btn,
+            .cta-banner .btn,
+            .hub-intro .btn {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .metrics-row {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 1.25rem !important;
+            }
+
+            .team-card {
+                flex-direction: column !important;
+            }
+
+            .photo-frame {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .modal-box {
+                width: 92% !important;
+                padding: 1.5rem !important;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <!-- HEADER (Reemplazando el include) -->
     <header style="background: #fff; border-bottom: 1px solid #eee; padding: 1rem 0;">
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
-            <div style="font-weight: 800; font-size: 1.2rem; color: #141414;">
+        <div class="container header-inner">
+            <div class="brand-logo">
                 PST I <span style="color: #FF4D1C;">•</span> Invaca Investment Company
             </div>
             <nav style="display: flex; gap: 1.5rem;">
                 <a href="index.html" style="text-decoration: none; color: #555; font-weight: 600;">Inicio</a>
-                <a href="empresa.html" style="text-decoration: none; color: #555; font-weight: 600;">Empresa</a>
-                <a href="index.html#secciones" style="text-decoration: none; color: #555; font-weight: 600;">Secciones</a>
-                <a href="equipo.html" style="text-decoration: none; color: #555; font-weight: 600;">Equipo</a>
             </nav>
         </div>
     </header>
@@ -270,10 +382,10 @@
     <div class="toast-notification" id="toastMsg"></div>
 
     <!-- FOOTER (Reemplazando el include) -->
-    <footer style="background: #141414; color: #fff; padding: 3rem 0; text-align: center; margin-top: 4rem;">
+    <footer style="background: #141414; color: #fff; padding: 3rem 1.25rem; text-align: center; margin-top: 4rem;">
         <div class="container">
             <p style="font-size: 1rem; margin-bottom: 1rem;">Portafolio PST I - Invaca Investment Company</p>
-            <p style="font-size: 0.85rem; color: #999;">&copy; 2024 Deyker Zarate & Oscar Zambrano. Todos los derechos reservados.</p>
+            <p style="font-size: 0.85rem; color: #999;"> Deyker Zarate & Oscar Zambrano. </p>
         </div>
     </footer>
 
