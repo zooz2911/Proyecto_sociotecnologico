@@ -14,9 +14,22 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         html, body {
             max-width: 100%;
             overflow-x: hidden;
+        }
+
+        body {
+            padding-top: 72px;
+        }
+
+        section[id],
+        div[id] {
+            scroll-margin-top: 86px;
         }
 
         img {
@@ -24,39 +37,187 @@
             height: auto;
         }
 
+        /* Barra de Menú Estática / Fija al hacer scroll */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+            padding: 0.75rem 0;
+        }
+
         .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 1.5rem;
             gap: 1rem;
         }
 
         .brand-logo {
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: #141414;
             line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: #F4F4F5;
+            border: 1px solid rgba(20, 20, 20, 0.12);
+            color: #141414;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            gap: 6px;
         }
 
         .quick-nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.1rem;
+            justify-content: flex-end;
+            gap: 0.25rem 0.45rem;
             align-items: center;
         }
 
-        .quick-nav a {
+        .quick-nav > a,
+        .dropdown-btn {
             text-decoration: none;
-            color: #555;
+            color: #444444;
+            font-family: inherit;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
+            padding: 0.36rem 0.56rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        .quick-nav a:hover {
+        .quick-nav > a:hover,
+        .quick-nav > a.active,
+        .dropdown-btn:hover,
+        .nav-dropdown.open .dropdown-btn {
             color: #FF4D1C;
+            background: rgba(255, 77, 28, 0.08);
+        }
+
+        .quick-nav > a.nav-highlight {
+            background: rgba(255, 77, 28, 0.12);
+            color: #FF4D1C;
+            font-weight: 700;
+        }
+
+        .quick-nav > a.nav-highlight:hover {
+            background: #FF4D1C;
+            color: #FFFFFF;
+        }
+
+        /* Submenú desplegable Secciones 1, 2 y 3 */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-caret {
+            font-size: 0.7rem;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-dropdown.open .dropdown-caret {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 195px;
+            background: #FFFFFF;
+            border: 1px solid rgba(20, 20, 20, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            padding: 0.4rem;
+            z-index: 1100;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        @media (hover: hover) and (min-width: 1201px) {
+            .nav-dropdown:hover .dropdown-menu {
+                display: flex;
+            }
+            .nav-dropdown:hover .dropdown-caret {
+                transform: rotate(180deg);
+            }
+        }
+
+        .nav-dropdown.open .dropdown-menu {
+            display: flex;
+        }
+
+        .dropdown-menu a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.18s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(255, 77, 28, 0.1);
+            color: #FF4D1C;
+        }
+
+        .hand-pointer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 77, 28, 0.14);
+            color: #FF4D1C;
+            border: 1px solid rgba(255, 77, 28, 0.35);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            width: fit-content;
+            animation: pointPulse 1.4s ease-in-out infinite;
+        }
+
+        .hand-pointer-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        @keyframes pointPulse {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
         }
 
         .company-details-grid {
@@ -108,6 +269,55 @@
             margin-top: 24px;
         }
 
+        @media (max-width: 1200px) {
+            body {
+                padding-top: 66px;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+                padding: 0 1.25rem;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .quick-nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                padding-top: 0.75rem;
+                margin-top: 0.5rem;
+                border-top: 1px solid #EEEEEE;
+                max-height: 78vh;
+                overflow-y: auto;
+            }
+
+            .quick-nav.is-open {
+                display: flex;
+            }
+
+            .quick-nav > a,
+            .dropdown-btn {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0.55rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: 1px solid rgba(20, 20, 20, 0.08);
+                background: #FAFAFA;
+                margin-top: 0.25rem;
+                width: 100%;
+            }
+        }
+
         @media (max-width: 992px) {
             .hero-section,
             .about-grid,
@@ -136,14 +346,8 @@
                 padding-right: 1.25rem !important;
             }
 
-            .header-inner {
-                padding: 0 1.25rem;
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
             .brand-logo {
-                font-size: 1rem;
+                font-size: 0.94rem;
             }
 
             .hero-title {
@@ -197,18 +401,41 @@
 </head>
 <body>
 
-    <!-- HEADER (Reemplazando el include) -->
-    <header style="background: #fff; border-bottom: 1px solid #eee; padding: 1rem 0;">
+    <!-- BARRA DE MENÚ ESTÁTICA / FIJA -->
+    <header class="site-header">
         <div class="container header-inner">
-            <div class="brand-logo">
+            <a href="index.html#inicio" class="brand-logo">
                 PST I <span style="color: #FF4D1C;">•</span> Invaca Investment Company
-            </div>
-            <nav class="quick-nav">
-                <a href="index.html">Inicio</a>
+            </a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+                ☰ Menú
+            </button>
+
+            <nav class="quick-nav" id="mainNav" aria-label="Navegación principal">
+                <a href="index.html#inicio" class="active">Inicio</a>
                 <a href="#empresa">Empresa</a>
                 <a href="#diagnostico">Diagnóstico</a>
-                <a href="#secciones">Secciones</a>
-                <a href="#equipo">Equipo</a>
+                <a href="secciones/seccion1.html#habilidades">Habilidades</a>
+                <a href="secciones/seccion1.html#soporte-tecnico">Soporte técnico</a>
+                <a href="secciones/seccion2.html#proyecto">Proyecto</a>
+                <a href="secciones/seccion2.html#portafolio">Portafolio</a>
+                <a href="secciones/seccion3.html#eml">EML</a>
+                <a href="secciones/seccion1.html#podcast" class="nav-highlight">Podcast</a>
+                <a href="secciones/seccion3.html#especificaciones-tecnicas">Especificaciones técnicas</a>
+
+                <!-- SUBMENÚ DESPLEGABLE PARA SECCIONES 1, 2 Y 3 -->
+                <div class="nav-dropdown" id="sectionsDropdown">
+                    <button type="button" class="dropdown-btn" id="sectionsDropdownBtn" aria-expanded="false" aria-haspopup="true">
+                        <span>Secciones</span>
+                        <span class="dropdown-caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu" role="menu">
+                        <a href="secciones/seccion1.html" role="menuitem">Sección 1 <span>→</span></a>
+                        <a href="secciones/seccion2.html" role="menuitem">Sección 2 <span>→</span></a>
+                        <a href="secciones/seccion3.html" role="menuitem">Sección 3 <span>→</span></a>
+                    </div>
+                </div>
             </nav>
         </div>
     </header>
@@ -380,12 +607,18 @@
 
                 <!-- CONTENEDOR 1: ACTIVO -->
                 <a href="secciones/seccion1.html" class="module-card active-card reveal">
-                    <div class="card-top">
-                        <span class="card-icon">01</span>
-                        <span class="status-pill status-ready">Disponible</span>
+                    <div>
+                        <div class="hand-pointer-badge" aria-hidden="true">
+                            <span class="hand-pointer-icon">👉</span>
+                            <span>Sección Didáctica 1</span>
+                        </div>
+                        <div class="card-top">
+                            <span class="card-icon">01</span>
+                            <span class="status-pill status-ready">Disponible</span>
+                        </div>
+                        <h3>Sección Didáctica 1<br>El STU y Habilidades Blandas</h3>
+                        <p>Matrices técnicas y blandas, decálogo del soporte, niveles STU, acuerdos SLA y estadísticas.</p>
                     </div>
-                    <h3>Sección Didáctica 1<br>El STU y Habilidades Blandas</h3>
-                    <p>Matrices técnicas y blandas, decálogo del soporte, niveles STU, acuerdos SLA y estadísticas.</p>
     
                     <!-- Imagen ajustada -->
                     <div class="card-visual-strip strip-1" style="position: relative; overflow: hidden;">
@@ -396,12 +629,14 @@
 
                 <!-- CONTENEDOR 2: EN DESARROLLO -->
                 <a href="secciones/seccion2.html" class="module-card locked-card reveal" data-locked="Sección Didáctica 2">
-                    <div class="card-top">
-                        <span class="card-icon">02</span>
-                        <span class="status-pill status-pending">Próximamente</span>
+                    <div>
+                        <div class="card-top">
+                            <span class="card-icon">02</span>
+                            <span class="status-pill status-pending">Próximamente</span>
+                        </div>
+                        <h3>Sección Didáctica 2<br>Mantenimiento & Diagnóstico</h3>
+                        <p>Protocolos preventivos, correctivos y auditoría de infraestructura tecnológica.</p>
                     </div>
-                    <h3>Sección Didáctica 2<br>Mantenimiento & Diagnóstico</h3>
-                    <p>Protocolos preventivos, correctivos y auditoría de infraestructura tecnológica.</p>
                     <div class="card-visual-strip strip-2">
                         <span class="circle-btn">→</span>
                     </div>
@@ -409,12 +644,14 @@
 
                 <!-- CONTENEDOR 3: EN DESARROLLO -->
                 <a href="secciones/seccion3.html" class="module-card locked-card reveal" data-locked="Sección Didáctica 3">
-                    <div class="card-top">
-                        <span class="card-icon">03</span>
-                        <span class="status-pill status-pending">Próximamente</span>
+                    <div>
+                        <div class="card-top">
+                            <span class="card-icon">03</span>
+                            <span class="status-pill status-pending">Próximamente</span>
+                        </div>
+                        <h3>Sección Didáctica 3<br>Implementación & Cierre</h3>
+                        <p>Despliegue de soluciones finales, documentación técnica y evaluación de impacto.</p>
                     </div>
-                    <h3>Sección Didáctica 3<br>Implementación & Cierre</h3>
-                    <p>Despliegue de soluciones finales, documentación técnica y evaluación de impacto.</p>
                     <div class="card-visual-strip strip-3">
                         <span class="circle-btn">→</span>
                     </div>
@@ -534,7 +771,7 @@
     <!-- TOAST DE NOTIFICACIÓN PARA SECCIONES EN DESARROLLO -->
     <div class="toast-notification" id="toastMsg"></div>
 
-    <!-- FOOTER (Reemplazando el include) -->
+    <!-- FOOTER -->
     <footer style="background: #141414; color: #fff; padding: 3rem 1.25rem; text-align: center; margin-top: 4rem;">
         <div class="container">
             <p style="font-size: 1rem; margin-bottom: 0.5rem;">Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI) • Proyecto Socio-Tecnológico I</p>
@@ -543,6 +780,49 @@
         </div>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleBtn = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('mainNav');
+            const dropdown = document.getElementById('sectionsDropdown');
+            const dropdownBtn = document.getElementById('sectionsDropdownBtn');
+
+            if (toggleBtn && navMenu) {
+                toggleBtn.addEventListener('click', function () {
+                    const isOpen = navMenu.classList.toggle('is-open');
+                    toggleBtn.setAttribute('aria-expanded', isOpen);
+                    toggleBtn.textContent = isOpen ? '✕ Cerrar' : '☰ Menú';
+                });
+
+                navMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navMenu.classList.remove('is-open');
+                        toggleBtn.setAttribute('aria-expanded', 'false');
+                        toggleBtn.textContent = '☰ Menú';
+                        if (dropdown && dropdownBtn) {
+                            dropdown.classList.remove('open');
+                            dropdownBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+            }
+
+            if (dropdown && dropdownBtn) {
+                dropdownBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = dropdown.classList.toggle('open');
+                    dropdownBtn.setAttribute('aria-expanded', isOpen);
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!dropdown.contains(e.target)) {
+                        dropdown.classList.remove('open');
+                        dropdownBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+    </script>
     <script src="assets/js/app.js"></script>
 </body>
 </html>
