@@ -10,10 +10,14 @@
     <link rel="stylesheet" href="../assets/css/main.css">
     <style>
         /* =========================================================
-           SECCIÓN DIDÁCTICA 1 - ESTILOS + RESPONSIVE MÓVIL
+           SECCIÓN DIDÁCTICA 1 - ESTILOS + MENÚ FIJO + RESPONSIVE
         ========================================================= */
         *, *::before, *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         html, body {
@@ -21,26 +25,245 @@
             overflow-x: hidden;
         }
 
+        body {
+            padding-top: 72px;
+        }
+
+        section[id],
+        div[id] {
+            scroll-margin-top: 86px;
+        }
+
         img {
             max-width: 100%;
             height: auto;
+        }
+
+        /* Barra de Menú Estática / Fija al hacer scroll */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(20, 20, 20, 0.08);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+            padding: 0.75rem 0;
         }
 
         .header-inner {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1400px;
+            max-width: 1440px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 1.5rem;
             gap: 1rem;
         }
 
         .brand-logo {
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1rem;
             color: #141414;
             line-height: 1.2;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: #F4F4F5;
+            border: 1px solid rgba(20, 20, 20, 0.12);
+            color: #141414;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 10px;
+            cursor: pointer;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.25rem 0.45rem;
+            align-items: center;
+        }
+
+        .quick-nav > a,
+        .dropdown-btn {
+            text-decoration: none;
+            color: #444444;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.36rem 0.56rem;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .quick-nav > a:hover,
+        .quick-nav > a.active,
+        .dropdown-btn:hover,
+        .nav-dropdown.open .dropdown-btn {
+            color: #FF4D1C;
+            background: rgba(255, 77, 28, 0.08);
+        }
+
+        .quick-nav > a.nav-highlight {
+            background: rgba(255, 77, 28, 0.12);
+            color: #FF4D1C;
+            font-weight: 700;
+        }
+
+        .quick-nav > a.nav-highlight:hover {
+            background: #FF4D1C;
+            color: #FFFFFF;
+        }
+
+        /* Submenú desplegable Secciones 1, 2 y 3 */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .dropdown-caret {
+            font-size: 0.7rem;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-dropdown.open .dropdown-caret {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 195px;
+            background: #FFFFFF;
+            border: 1px solid rgba(20, 20, 20, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            padding: 0.4rem;
+            z-index: 1100;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        @media (hover: hover) and (min-width: 1201px) {
+            .nav-dropdown:hover .dropdown-menu {
+                display: flex;
+            }
+            .nav-dropdown:hover .dropdown-caret {
+                transform: rotate(180deg);
+            }
+        }
+
+        .nav-dropdown.open .dropdown-menu {
+            display: flex;
+        }
+
+        .dropdown-menu a {
+            text-decoration: none;
+            color: #333333;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.18s ease;
+        }
+
+        .dropdown-menu a:hover,
+        .dropdown-menu a.current-item {
+            background: rgba(255, 77, 28, 0.1);
+            color: #FF4D1C;
+        }
+
+        .hand-pointer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 77, 28, 0.14);
+            color: #FF4D1C;
+            border: 1px solid rgba(255, 77, 28, 0.35);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+            animation: handBounce 1.4s ease-in-out infinite;
+        }
+
+        .hand-pointer-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        @keyframes handBounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+
+        .quick-jump-bar {
+            background: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 18px;
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .quick-jump-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #141414;
+            margin-bottom: 0.65rem;
+        }
+
+        .quick-jump-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .jump-pill {
+            display: inline-block;
+            text-decoration: none;
+            background: #F8F8F7;
+            color: #262626;
+            border: 1px solid rgba(0, 0, 0, 0.09);
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .jump-pill:hover {
+            background: #FF4D1C;
+            color: #FFFFFF;
+            border-color: #FF4D1C;
         }
 
         .sec-hero { padding: 3rem 0 1.5rem; }
@@ -194,6 +417,94 @@
             border: none; cursor: pointer; width: 100%;
         }
         .btn-infografia:hover { background: #e63e12; transform: translateY(-2px); }
+
+        /* =========================================================
+           SECCIÓN PODCAST (VIDEO GOOGLE DRIVE)
+        ========================================================= */
+        .podcast-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .podcast-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .podcast-video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #141414;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .podcast-video-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .podcast-details {
+            background: #F8F8F7;
+            border: 1px solid rgba(0, 0, 0, 0.07);
+            border-radius: 18px;
+            padding: 1.5rem;
+        }
+
+        .podcast-details h4 {
+            font-size: 1.05rem;
+            color: #141414;
+            margin: 0 0 0.65rem;
+        }
+
+        .podcast-details p {
+            font-size: 0.9rem;
+            color: #4A4A4A;
+            line-height: 1.6;
+            margin: 0 0 1rem;
+        }
+
+        .podcast-meta-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.86rem;
+            color: #333;
+        }
+
+        .btn-drive-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            background: #141414;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.78rem 1.2rem;
+            border-radius: 12px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-drive-link:hover {
+            background: #FF4D1C;
+            transform: translateY(-2px);
+        }
 
         /* =========================================================
            MODAL (LIGHTBOX) PARA LEER INFOGRAFÍAS GRANDES
@@ -378,6 +689,56 @@
         .kpi-fill { height: 100%; background: #FF4D1C; border-radius: 999px; }
         .kpi-meta { font-size: 0.78rem; color: #A3A3A3; display: block; }
 
+        /* Menú móvil */
+        @media (max-width: 1200px) {
+            body {
+                padding-top: 66px;
+            }
+
+            .header-inner {
+                flex-wrap: wrap;
+                padding: 0 1.25rem;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .quick-nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.35rem;
+                padding-top: 0.75rem;
+                margin-top: 0.5rem;
+                border-top: 1px solid #EEEEEE;
+                max-height: 78vh;
+                overflow-y: auto;
+            }
+
+            .quick-nav.is-open {
+                display: flex;
+            }
+
+            .quick-nav > a,
+            .dropdown-btn {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0.55rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .dropdown-menu {
+                position: static;
+                box-shadow: none;
+                border: 1px solid rgba(20, 20, 20, 0.08);
+                background: #FAFAFA;
+                margin-top: 0.25rem;
+                width: 100%;
+            }
+        }
+
         /* Ajustes específicos para teléfonos */
         @media (max-width: 768px) {
             .carousel-track { height: 260px; }
@@ -393,12 +754,8 @@
                 padding-right: 1.15rem !important;
             }
 
-            .header-inner {
-                padding: 0 1.15rem;
-            }
-
             .brand-logo {
-                font-size: 0.98rem;
+                font-size: 0.94rem;
             }
 
             .sec-hero {
@@ -443,14 +800,41 @@
 </head>
 <body>
 
-    <!-- HEADER HTML (Reemplazando el include) -->
-    <header style="background: #fff; border-bottom: 1px solid #eee; padding: 1rem 0;">
+    <!-- BARRA DE MENÚ ESTÁTICA / FIJA -->
+    <header class="site-header">
         <div class="container header-inner">
-            <div class="brand-logo">
+            <a href="../index.html#inicio" class="brand-logo">
                 PST I <span style="color: #FF4D1C;">•</span> Invaca Investment Company
-            </div>
-            <nav style="display: flex; gap: 1.5rem;">
-                <a href="../index.html" style="text-decoration: none; color: #555; font-weight: 600;">Inicio</a>
+            </a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">
+                ☰ Menú
+            </button>
+
+            <nav class="quick-nav" id="mainNav" aria-label="Navegación principal">
+                <a href="../index.html#inicio">Inicio</a>
+                <a href="../index.html#empresa">Empresa</a>
+                <a href="../index.html#diagnostico">Diagnóstico</a>
+                <a href="#habilidades" class="active">Habilidades</a>
+                <a href="#soporte-tecnico">Soporte técnico</a>
+                <a href="seccion2.html#proyecto">Proyecto</a>
+                <a href="seccion2.html#portafolio">Portafolio</a>
+                <a href="seccion3.html#eml">EML</a>
+                <a href="#podcast" class="nav-highlight">Podcast</a>
+                <a href="seccion3.html#especificaciones-tecnicas">Especificaciones técnicas</a>
+
+                <!-- SUBMENÚ DESPLEGABLE PARA SECCIONES 1, 2 Y 3 -->
+                <div class="nav-dropdown" id="sectionsDropdown">
+                    <button type="button" class="dropdown-btn" id="sectionsDropdownBtn" aria-expanded="false" aria-haspopup="true">
+                        <span>Secciones</span>
+                        <span class="dropdown-caret">▾</span>
+                    </button>
+                    <div class="dropdown-menu" role="menu">
+                        <a href="seccion1.html" class="current-item" role="menuitem">Sección 1 <span>✓</span></a>
+                        <a href="seccion2.html" role="menuitem">Sección 2 <span>→</span></a>
+                        <a href="seccion3.html" role="menuitem">Sección 3 <span>→</span></a>
+                    </div>
+                </div>
             </nav>
         </div>
     </header>
@@ -460,6 +844,11 @@
         <section class="sec-hero container">
             <a href="../index.html" class="breadcrumb-back">← Volver a la Portada Principal</a>
 
+            <div class="hand-pointer-badge" aria-hidden="true">
+                <span class="hand-pointer-icon">👉</span>
+                <span>Sección Didáctica 1 • El STU y Habilidades Blandas</span>
+            </div>
+
             <div class="sec-hero-grid">
                 <div>
                     <span class="eyebrow-tag">SECCIÓN DIDÁCTICA 01 • UNETI PST I</span>
@@ -468,14 +857,30 @@
                     </h1>
                     <p class="hero-subtitle" style="max-width: 650px;">
                         Registro estructurado por fases de diagnóstico organizacional, matrices de competencias técnicas y blandas, 
-                        acuerdos de nivel de servicio (SLA), indicadores estadísticos y evidencias en campo desarrollados por 
+                        acuerdos de nivel de servicio (SLA), indicadores estadísticos, evidencias en campo y podcast audiovisual desarrollados por 
                         <strong>Deyker Zarate</strong> y <strong>Oscar Zambrano</strong> en <strong>Invaca Investment Company</strong>.
                     </p>
                 </div>
 
                 <div class="sec-hero-visual">
-                    <!-- Ruta de imagen corregida -->
                     <img src="../assets/img/saman.jpg" alt="Entorno Tecnológico Invaca Investment Company">
+                </div>
+            </div>
+
+            <!-- ÍNDICE RÁPIDO PARA UBICAR CADA CONTENIDO DE UN VISTAZO -->
+            <div class="quick-jump-bar" aria-label="Acceso rápido a contenidos de la Sección Didáctica 1">
+                <div class="quick-jump-title">👉 Ir directo a cada apartado de la Sección Didáctica 1:</div>
+                <div class="quick-jump-links">
+                    <a href="#fase-0" class="jump-pill">1.1 Identidad y Organigrama</a>
+                    <a href="#fase-0" class="jump-pill">1.2 Inventario (43 Equipos) y Atención</a>
+                    <a href="#soporte-tecnico" class="jump-pill">1.3 Niveles STU</a>
+                    <a href="#habilidades" class="jump-pill">A.1–A.2 Habilidades Técnicas</a>
+                    <a href="#fase-1" class="jump-pill">B.1–B.4 Habilidades Blandas y Decálogo</a>
+                    <a href="#fase-2" class="jump-pill">1.1–1.3 Problemas Actuales y Futuros</a>
+                    <a href="#fase-2" class="jump-pill">2.1–2.3 Acuerdos SLA</a>
+                    <a href="#fase-2" class="jump-pill">3.1–4.1 Estadísticas e ITIL/COBIT/ISO</a>
+                    <a href="#fase-3" class="jump-pill">Evidencias y Carrusel</a>
+                    <a href="#podcast" class="jump-pill">🎙️ Podcast Sesión 1</a>
                 </div>
             </div>
         </section>
@@ -627,8 +1032,8 @@
                 </div>
             </div>
 
-            <!-- 1.3 CUADRO ANALÍTICO DE NIVELES STU -->
-            <div class="activity-box">
+            <!-- 1.3 CUADRO ANALÍTICO DE NIVELES STU (ANCLA #soporte-tecnico) -->
+            <div id="soporte-tecnico" class="activity-box">
                 <div class="activity-header">
                     <div class="activity-header-flex">
                         <img class="activity-thumb" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=200&auto=format&fit=crop" alt="Soporte técnico">
@@ -667,7 +1072,7 @@
              PASO 2 — PARTE I: HABILIDADES TÉCNICAS Y BLANDAS (SEMANAS 2 - 3)
         ========================================================================= -->
         <section id="fase-1" class="phase-wrapper container">
-            <div class="phase-banner">
+            <div id="habilidades" class="phase-banner">
                 <div>
                     <span class="eyebrow-tag" style="color:#FF4D1C;">SEMANAS 2 – 3 • COMPETENCIAS INTEGRALES</span>
                     <h2>Parte I: Habilidades Técnicas y Habilidades Blandas</h2>
@@ -675,6 +1080,8 @@
                 </div>
                 <span class="week-badge">Contenedor 02 • Parte I Completa</span>
             </div>
+
+            <img class="phase-hero-img" src="../assets/img/banner-fase1.jpg" alt="Trabajo en equipo y habilidades blandas">
 
             <!-- A.1 HABILIDADES TÉCNICAS PARA EL CASO -->
             <div class="activity-box">
@@ -921,7 +1328,6 @@
                 <div class="media-slot-grid">
                     <figure class="media-slot">
                         <div class="media-preview">
-                            <!-- Ruta de imagen de infografía -->
                             <img src="../assets/img/infografia.png" alt="Infografía Habilidades Blandas">
                         </div>
                         <figcaption class="media-caption">
@@ -1230,6 +1636,65 @@
                 </div>
             </div>
         </section>
+
+        <!-- =========================================================================
+             PASO 5 — PODCAST AUDIOVISUAL DE LA SESIÓN DIDÁCTICA #1
+        ========================================================================= -->
+        <section id="podcast" class="phase-wrapper container">
+            <div class="phase-banner">
+                <div>
+                    <span class="eyebrow-tag" style="color:#FF4D1C;">ENTREGABLE AUDIOVISUAL • SESIÓN DIDÁCTICA 1</span>
+                    <h2>Podcast: Habilidades y Soporte Técnico en Invaca</h2>
+                    <p>Síntesis audiovisual sobre las habilidades técnicas y blandas, el esquema de Soporte Técnico de Nivel 1 y Nivel 2 y los hallazgos en Invaca Investment Company.</p>
+                </div>
+                <span class="week-badge">🎙️ Video Podcast • Google Drive</span>
+            </div>
+
+            <div class="activity-box">
+                <div class="activity-header">
+                    <div class="activity-header-flex">
+                        <img class="activity-thumb" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=200&auto=format&fit=crop" alt="Podcast Sesión Didáctica 1">
+                        <div>
+                            <h3>Reproducción Directa y Enlace en Google Drive</h3>
+                            <p class="activity-sub">Presentado por <strong>Oscar Zambrano</strong> y <strong>Deyker Zarate</strong> • Unidad Curricular: Proyecto Socio-Tecnológico I (Prof. José Rafael Flores).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="podcast-grid">
+                    <!-- REPRODUCTOR INCRUSTADO DE GOOGLE DRIVE -->
+                    <div class="podcast-video-frame">
+                        <iframe
+                            src="https://drive.google.com/file/d/1ELUzRrdTKEGuct_tq2mSypUnihAsa7Fg/preview"
+                            title="Podcast Sesión Didáctica 1 - Habilidades y Soporte Técnico"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <!-- FICHA Y ENLACE EXTERNO -->
+                    <div class="podcast-details">
+                        <h4>Ficha del Episodio — Sesión Didáctica #1</h4>
+                        <p>
+                            En este podcast resumimos qué es el soporte técnico al usuario, cómo operan los <strong>Niveles 1 y 2</strong> de atención y cómo se integran las <strong>habilidades técnicas y blandas</strong> dentro de <strong>Invaca Investment Company</strong>.
+                        </p>
+                        <ul class="podcast-meta-list">
+                            <li><strong>Equipo:</strong> Oscar Zambrano &amp; Deyker Zarate</li>
+                            <li><strong>Docente:</strong> Prof. José Rafael Flores</li>
+                            <li><strong>Caso de Estudio:</strong> Invaca Investment Company</li>
+                            <li><strong>Repositorio:</strong> Google Drive (Acceso público)</li>
+                        </ul>
+                        <a
+                            href="https://drive.google.com/file/d/1ELUzRrdTKEGuct_tq2mSypUnihAsa7Fg/view?usp=sharing"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn-drive-link">
+                            ▶ Abrir Video del Podcast en Google Drive
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- MODAL PARA VER INFOGRAFÍA -->
@@ -1252,6 +1717,49 @@
     </div>
 
     <script>
+        // --- LÓGICA DEL MENÚ FIJO Y SUBMENÚ DESPLEGABLE ---
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleBtn = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('mainNav');
+            const dropdown = document.getElementById('sectionsDropdown');
+            const dropdownBtn = document.getElementById('sectionsDropdownBtn');
+
+            if (toggleBtn && navMenu) {
+                toggleBtn.addEventListener('click', function () {
+                    const isOpen = navMenu.classList.toggle('is-open');
+                    toggleBtn.setAttribute('aria-expanded', isOpen);
+                    toggleBtn.textContent = isOpen ? '✕ Cerrar' : '☰ Menú';
+                });
+
+                navMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navMenu.classList.remove('is-open');
+                        toggleBtn.setAttribute('aria-expanded', 'false');
+                        toggleBtn.textContent = '☰ Menú';
+                        if (dropdown && dropdownBtn) {
+                            dropdown.classList.remove('open');
+                            dropdownBtn.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+            }
+
+            if (dropdown && dropdownBtn) {
+                dropdownBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = dropdown.classList.toggle('open');
+                    dropdownBtn.setAttribute('aria-expanded', isOpen);
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!dropdown.contains(e.target)) {
+                        dropdown.classList.remove('open');
+                        dropdownBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+
         // --- LÓGICA DEL MODAL DE INFOGRAFÍA ---
         function abrirModal(src) {
             document.getElementById('modal-img').src = src;
@@ -1308,11 +1816,12 @@
         }, 5000);
     </script>
 
-    <!-- FOOTER HTML (Reemplazando el include) -->
+    <!-- FOOTER -->
     <footer style="background: #141414; color: #fff; padding: 3rem 1.25rem; text-align: center; margin-top: 4rem;">
         <div class="container">
-            <p style="font-size: 1rem; margin-bottom: 1rem;">Portafolio PST I - Invaca Investment Company</p>
-            <p style="font-size: 0.85rem; color: #999;"> Deyker Zarate & Oscar Zambrano.</p>
+            <p style="font-size: 1rem; margin-bottom: 0.5rem;">Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI) • Proyecto Socio-Tecnológico I</p>
+            <p style="font-size: 0.92rem; margin-bottom: 0.75rem;">Portafolio PST I - Invaca Investment Company</p>
+            <p style="font-size: 0.85rem; color: #999;">Deyker Zarate (V-31.340.983) &amp; Oscar Zambrano (V-31.269.474) • Prof. José Rafael Flores</p>
         </div>
     </footer>
 
